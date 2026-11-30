@@ -1,0 +1,86 @@
+/* community-search — search box + "Ask the Community" button */
+.community-search {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.community-search .community-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 2.4em;
+  background: var(--background-color);
+}
+
+.community-search .community-search-form:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.community-search .community-search-icon {
+  display: flex;
+  flex: none;
+  padding-left: 16px;
+  color: var(--text-muted);
+}
+
+.community-search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 12px;
+  font: inherit;
+  font-size: var(--body-m);
+  color: var(--text-color);
+}
+
+.community-search input[type="search"]::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
+}
+
+/* The magnifier is the visual submit cue; the button stays for keyboard and
+   screen-reader users and is visually hidden. */
+.community-search .community-search-submit {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.community-search .community-search-or {
+  align-self: center;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.community-search .community-search-ask {
+  align-self: center;
+}
+
+@media (width >= 768px) {
+  .community-search {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    max-width: 640px;
+  }
+
+  .community-search .community-search-ask {
+    flex: none;
+  }
+}
