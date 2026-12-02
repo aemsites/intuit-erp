@@ -1,0 +1,25 @@
+/* help-tags — grey pills listing the products an article applies to */
+.help-tags .help-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-tags .help-tags-list li {
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 14px;
+  background: #6b6c72;
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 16.5px;
+  font-weight: var(--font-weight-bold);
+}
+
+.help-tags .help-tags-list a:any-link {
+  color: inherit;
+  text-decoration: none;
+}

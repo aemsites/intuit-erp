@@ -1,0 +1,54 @@
+/* help-callout — tip / note / vote messages in help articles */
+.help-callout {
+  margin: 0 0 var(--space-s);
+}
+
+.help-callout .help-callout-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  font-size: var(--body-font-size-m);
+  line-height: var(--line-height-l);
+  color: #000;
+}
+
+.help-callout .help-callout-icon {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  object-fit: contain;
+}
+
+.help-callout .help-callout-text p {
+  margin: 0;
+}
+
+.help-callout .help-callout-text a:any-link {
+  color: #205ea3;
+  text-decoration: underline;
+}
+
+/* note — bordered box */
+.help-callout.note .help-callout-box {
+  padding: var(--space-s);
+  border: 1px solid #d4d7dc;
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: var(--body-font-size-xs);
+}
+
+/* vote — grey bar */
+.help-callout.vote {
+  margin: var(--space-l) 0;
+}
+
+.help-callout.vote .help-callout-box {
+  justify-content: center;
+  padding: var(--space-xl) var(--space-s);
+  background: #f4f5f8;
+  color: #6b6c72;
+  font-size: var(--body-font-size-m);
+  text-align: center;
+}

@@ -1,0 +1,77 @@
+/* help-accordion — expandable step lists for help articles */
+.help-accordion {
+  margin: 0 0 var(--space-s);
+}
+
+.help-accordion .help-accordion-item {
+  border-bottom: 1px solid transparent;
+}
+
+.help-accordion .help-accordion-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding: var(--space-xs) 0;
+  list-style: none;
+  cursor: pointer;
+  color: #205ea3;
+  font-size: 17.6px;
+  line-height: 1.5;
+  font-weight: var(--font-weight-medium);
+}
+
+.help-accordion .help-accordion-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-accordion .help-accordion-item summary:hover {
+  color: #0b4d93;
+}
+
+.help-accordion .help-accordion-item summary:focus-visible {
+  outline: 2px solid #205ea3;
+  outline-offset: 2px;
+}
+
+.help-accordion .help-accordion-chevron {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.help-accordion .help-accordion-item[open] .help-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.help-accordion .help-accordion-body {
+  padding: 0 0 var(--space-xs);
+  font-size: var(--body-font-size-m);
+  line-height: var(--line-height-l);
+  color: #000;
+}
+
+.help-accordion .help-accordion-body p {
+  margin: 0 0 var(--space-xs);
+}
+
+.help-accordion .help-accordion-body ol,
+.help-accordion .help-accordion-body ul {
+  margin: 0;
+  padding-left: 40px;
+}
+
+.help-accordion .help-accordion-body li {
+  margin: 0 0 var(--space-xs);
+}
+
+.help-accordion .help-accordion-body img {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+.help-accordion .help-accordion-body a:any-link {
+  color: #205ea3;
+  text-decoration: underline;
+}

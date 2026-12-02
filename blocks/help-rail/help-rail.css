@@ -1,0 +1,144 @@
+/* help-rail — right rail of help articles: sign-in card, promo card, related articles */
+.help-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  color: #000;
+  font-size: var(--body-font-size-m);
+  line-height: var(--line-height-l);
+}
+
+.help-rail .help-rail-card {
+  padding: var(--space-l);
+  border-radius: var(--radius-s);
+}
+
+.help-rail .help-rail-card h2,
+.help-rail .help-rail-card h3,
+.help-rail .help-rail-card h4 {
+  margin: 0 0 var(--space-xs);
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: var(--font-weight-bold);
+  color: #000;
+}
+
+.help-rail .help-rail-card p {
+  margin: 0 0 var(--space-s);
+}
+
+.help-rail .help-rail-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* sign-in card */
+.help-rail .help-rail-signin {
+  background: #e2e9ed;
+}
+
+/* promo card */
+.help-rail .help-rail-promo {
+  padding: var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--tofu);
+}
+
+.help-rail .help-rail-promo h2,
+.help-rail .help-rail-promo h3,
+.help-rail .help-rail-promo h4 {
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: var(--font-weight-bold);
+}
+
+.help-rail .help-rail-promo picture,
+.help-rail .help-rail-promo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.help-rail .help-rail-promo picture {
+  margin: 0 0 var(--space-s);
+}
+
+.help-rail .help-rail-card .button-wrapper {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+/* full-width, vertically centered button (overrides the global pill button) */
+.help-rail .help-rail-card a.button:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 40px;
+  padding: 0 var(--space-s);
+  border: 2px solid transparent;
+  border-radius: var(--radius-s);
+  color: #fff;
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+.help-rail .help-rail-signin a.button:any-link {
+  border-color: #00892e;
+  background: #00892e;
+}
+
+.help-rail .help-rail-promo a.button:any-link {
+  border-color: #0d333f;
+  background: #0d333f;
+}
+
+.help-rail .help-rail-card a.button:any-link:hover,
+.help-rail .help-rail-card a.button:any-link:focus-visible {
+  color: #fff;
+  opacity: 0.9;
+}
+
+/* related articles */
+.help-rail .help-rail-related h2,
+.help-rail .help-rail-related h3,
+.help-rail .help-rail-related h4 {
+  margin: 0 0 var(--space-xs);
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: var(--font-weight-medium);
+  color: #000;
+}
+
+.help-rail .help-rail-related ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-rail .help-rail-related li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.help-rail .help-rail-related a:any-link {
+  color: #205ea3;
+  font-size: var(--body-font-size-m);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+}
+
+.help-rail .help-rail-related li span,
+.help-rail .help-rail-related li em {
+  font-style: normal;
+  font-size: var(--body-font-size-xs);
+}
