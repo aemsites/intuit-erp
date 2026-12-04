@@ -1657,3 +1657,19 @@ body.author-guide .hero .hero-copy .hero-lede {
     line-height: var(--line-height-s);
   }
 }
+
+.section.hero-container:has(.hero.ies.light-blue) { background: #d6e8f8; }
+
+.section.hero-container .hero.ies.light-blue .hero-copy :is(.hero-eyebrow, h1, .hero-lede) { color: #0d0031; }
+
+.section.hero-container:has(.hero.ies.light-blue) :is(a, button).button.secondary {
+  border-color: #0d0031;
+  background-color: transparent;
+  color: #0d0031;
+}
+
+.section.hero-container:has(.hero.ies.light-blue) :is(a, button).button.secondary:hover,
+.section.hero-container:has(.hero.ies.light-blue) :is(a, button).button.secondary:focus-visible {
+  background-color: #0d0031;
+  color: #fff;
+}

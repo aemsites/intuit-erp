@@ -1858,7 +1858,39 @@
 }
 
 @media (768px <= width < 1024px) {
-  .section.media-text-container:has(.media-text.ies:is(.reverse, .blueberry):not(.center, .compare)) > div {
+  .section.media-text-container:has(.media-text.ies:is(.reverse, .blueberry, .pepper):not(.center, .compare)) > div {
     padding-inline: var(--space-2xl);
   }
 }
+
+.section.media-text-container:has(.media-text.ies.pepper:not(.center, .compare)) {
+  background: var(--pepper);
+  padding-block: var(--space-2xl);
+}
+
+.media-text.ies.pepper:not(.center, .compare) { color: #0d0031; }
+
+@media (width >= 1024px) {
+  .section.media-text-container:has(.media-text.ies.pepper:not(.center, .compare)) > .media-text-wrapper {
+    max-width: 1250px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+}
+
+.media-text.ies.pepper.checklist .media-copy > ul > li {
+  min-height: 24px;
+  padding-left: 28px;
+  margin: 0 0 6px;
+}
+
+.media-text.ies.pepper.checklist .media-copy > ul > li:last-child { margin-bottom: 0; }
+
+.media-text.ies.pepper.checklist .media-copy > ul > li::before {
+  top: 0;
+  width: 24px;
+  height: 24px;
+  background-image: url("/icons/icon-checkmark-blue.svg");
+}
+
+.media-text.ies.pepper:not(.center, .compare) .media-visual p { margin: 0; }

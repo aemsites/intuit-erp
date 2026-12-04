@@ -54,6 +54,8 @@ Assets:
   above it, is the product lockup (e.g. "intuit intelligence"). Without that image, a text
   eyebrow paragraph is used. Pair with section style `ies, dark-background`.
 - `ies`: Blueberry IES styling; combine with `arcs` or `glow` for the backgrounds.
+- `ies light-blue`: Light Blue (`#D6E8F8`) band with Blueberry copy, a Superblue primary pill and
+  an outlined Blueberry secondary pill. Author the section style as `ies` (no `dark-background`).
 - `ies video`: `.mp4` links (desktop, then below 1024px) play a 5-second teaser tile with a
   play button; images are its posters. Instead of an `.mp4`, a plain (not bold/italic) YouTube
   link (`youtube.com/watch?v=`, `youtu.be/` or `youtube.com/embed/`) shows a poster with a play
