@@ -1863,7 +1863,6 @@
   }
 }
 
-/* .ies.pepper: Pepper band (Figma 9864-153221) */
 .section.media-text-container:has(.media-text.ies.pepper:not(.center, .compare)) {
   background: var(--pepper);
   padding-block: var(--space-2xl);
