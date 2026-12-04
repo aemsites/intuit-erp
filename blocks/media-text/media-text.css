@@ -1863,12 +1863,9 @@
   }
 }
 
-/* .ies.pepper: Pepper band, Blueberry copy. Pair with .checklist for 24px check bullets
-   (Figma 9864-153221: 1210 content, 555/555 columns, 100px gap) */
+/* .ies.pepper: Pepper band (Figma 9864-153221) */
 .section.media-text-container:has(.media-text.ies.pepper:not(.center, .compare)) {
   background: var(--pepper);
-
-  /* + .media-row padding (20px <1024, 40px >=1024) = 60px tablet/mobile, 80px desktop */
   padding-block: var(--space-2xl);
 }
 

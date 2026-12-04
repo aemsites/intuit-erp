@@ -1658,8 +1658,7 @@ body.author-guide .hero .hero-copy .hero-lede {
   }
 }
 
-/* .ies.light-blue: Light Blue band with Blueberry copy and pills (Figma 9864-153148). Layout is
-   the plain .ies hero. Author the section as `ies` so the pills pick up the IES button theme. */
+/* .ies.light-blue: Light Blue band (Figma 9864-153148) */
 .section.hero-container:has(.hero.ies.light-blue) { background: #d6e8f8; }
 
 .section.hero-container .hero.ies.light-blue .hero-copy :is(.hero-eyebrow, h1, .hero-lede) { color: #0d0031; }
