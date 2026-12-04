@@ -25,6 +25,7 @@
  *   .ies       One Intuit split rows (e.g. `reverse, ies`): an optional first row with a
  *              single heading-only cell becomes the block title; rows take an optional
  *              eyebrow and an optional trailing text link
+ *   .ies.pepper  Pepper band + Blueberry copy; add .checklist for 24px check bullets
  *   NN-NN      column width split for the default/reverse rows, e.g. `(70-30)`
  *              gives the text column 70% and the media column 30%. Still
  *              stacks to a single column below 769px like the default split.
