@@ -1482,6 +1482,22 @@
   .testimonial.card.feature.ies .testimonial-arrow:disabled { background: var(--ies-muted); cursor: default; }
 }
 
+/* .compact: smaller type for a one-off page; quote / attribution 20px / 14px mobile + tablet, 28px / 16px desktop */
+.testimonial.card.feature.ies.compact .testimonial-card blockquote {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.testimonial.card.feature.ies.compact .testimonial-card figcaption {
+  font-size: 14px;
+  line-height: var(--line-height-m);
+}
+
+@media (width >= 1024px) {
+  .testimonial.card.feature.ies.compact .testimonial-card blockquote { font-size: 28px; }
+  .testimonial.card.feature.ies.compact .testimonial-card figcaption { font-size: 16px; }
+}
+
 /* .story: dark Blueberry card, copy left, Superblue media tile right; stacks below 1024px */
 .section.testimonial-container:has(.testimonial.story) {
   background: var(--background-color);
