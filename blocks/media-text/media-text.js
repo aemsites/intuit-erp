@@ -26,11 +26,9 @@
  *              single heading-only cell becomes the block title; rows take an optional
  *              eyebrow and an optional trailing text link
  *   .ies.pepper  Pepper band + Blueberry copy; add .checklist for 24px check bullets
- *   .ies.feature  Pepper band, Superblue badge eyebrow, square media, Superblue pill CTA
- *   .square    split rows (with or without .ies): square media, 520px media / 555px copy
- *              columns on desktop, no section padding
- *   MP4        split rows: an `.mp4` link in the media cell plays as a looping video
- *              (optional 2nd link below 1024px); an image there is the poster/fallback
+ *   .ies.feature  Pepper band, badge eyebrow, square media, pill CTA
+ *   .square    square media, 520/555px desktop columns, no section padding
+ *   MP4        `.mp4` link in the media cell plays as a looping video (image = poster)
  *   NN-NN      column width split for the default/reverse rows, e.g. `(70-30)`
  *              gives the text column 70% and the media column 30%. Still
  *              stacks to a single column below 769px like the default split.
