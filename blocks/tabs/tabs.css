@@ -2156,6 +2156,11 @@ body.sticky-nav-active .tabs.horizontal.ies.sticky { --sticky-tabs-top: var(--st
     z-index: 2;
     background: var(--sticky-tabs-bg);
   }
+}
+
+/* mobile and tablet: each tab is sized by its own content with 60px above and below */
+@media (width < 1024px) {
+  .section.tabs-container:has(.tabs.horizontal.ies.sticky) { padding-bottom: 0; }
 
   .tabs.horizontal.ies.sticky .tab-panel { padding-block: var(--sticky-tabs-panel-py); }
 
