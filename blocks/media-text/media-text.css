@@ -2015,10 +2015,7 @@
     line-height: var(--line-height-xs);
   }
 
-  .media-text.ies.feature:not(.center, .compare) .media-copy .media-body {
-    font-size: var(--body-font-size-l);
-    line-height: var(--line-height-s);
-  }
+ 
 
   .media-text.ies.feature:not(.center, .compare) .media-copy .button-wrapper { margin-top: var(--space-2xl); }
 }
