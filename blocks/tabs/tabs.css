@@ -2103,30 +2103,36 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
 
 .tabs.horizontal.ies.square .tab-media :is(img, video) { aspect-ratio: 1; }
 
+/* bottom space: 60px tablet/mobile, 80px desktop */
+.section.tabs-container:has(.tabs.horizontal.ies.square) {
+  --square-section-pb: 60px;
+  --square-panel-py: 60px;
+  --square-media-radius: 30px;
+
+  padding-bottom: var(--square-section-pb);
+}
+
 /* clip the inactive-tab zoom so it doesn't inflate the panel height */
 .tabs.horizontal.ies.square .tab-media {
   overflow: clip;
-  border-radius: 30px;
+  border-radius: var(--square-media-radius);
 }
-
-/* bottom space: 60px tablet/mobile, 80px desktop */
-.section.tabs-container:has(.tabs.horizontal.ies.square) { padding-bottom: 60px; }
 
 .tabs.horizontal.ies.square .tab-panel { padding-bottom: 0; }
 
 @media (width < 768px) {
-  .section.tabs-container:has(.tabs.horizontal.ies.square) { padding-bottom: 0; }
+  .section.tabs-container:has(.tabs.horizontal.ies.square) { --square-section-pb: 0; }
 
   .tabs.horizontal.ies.square .tab-panel,
-  .tabs.horizontal.ies.square .tab-panel + .tab-panel { padding-block: 60px; }
+  .tabs.horizontal.ies.square .tab-panel + .tab-panel { padding-block: var(--square-panel-py); }
 }
 
 @media (width >= 768px) {
-  .tabs.horizontal.ies.square .tab-media { border-radius: 38px; }
+  .section.tabs-container:has(.tabs.horizontal.ies.square) { --square-media-radius: 38px; }
 }
 
 @media (width >= 1024px) {
-  .section.tabs-container:has(.tabs.horizontal.ies.square) { padding-bottom: 80px; }
+  .section.tabs-container:has(.tabs.horizontal.ies.square) { --square-section-pb: var(--space-5xl); }
 
   .tabs.horizontal.ies.square .tab-panel {
     grid-template-columns: minmax(0, 520px) minmax(0, 555px);
@@ -2156,19 +2162,19 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
 
 .tabs .media-video-toggle {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  right: var(--space-s);
+  bottom: var(--space-s);
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: rgb(0 0 0 / 45%);
   color: #fff;
   font-size: 13px;
-  line-height: 1;
+  line-height: var(--line-height-none);
   cursor: pointer;
 }
 
