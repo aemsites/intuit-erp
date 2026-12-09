@@ -37,6 +37,7 @@
 import { buildBlock, loadBlock } from '../../scripts/aem.js';
 import { videoInfo } from '../video/video-info.js';
 import { trackAs, slug, labelFor } from '../../scripts/tracking.js';
+import { decorateVideo, isMp4Link } from '../../scripts/media-video.js';
 
 const SPLIT_RE = /^(\d{1,3})-(\d{1,3})$/;
 
@@ -158,75 +159,8 @@ function markListItem(li) {
   li.classList.add(LIST_MARKER_CLASS[m[1]]);
 }
 
-const MP4_RE = /\.mp4(?:$|[?#])/i;
-const isMp4Link = (a) => MP4_RE.test(a.getAttribute('href') || '');
 const isMediaCell = (c) => !!c.querySelector('picture, img')
   || [...c.querySelectorAll('a[href]')].some(isMp4Link);
-
-/** Replaces `.mp4` links in a media cell with a muted, looping video and a pause toggle. */
-function decorateVideo(vis) {
-  const links = [...vis.querySelectorAll('a[href]')].filter(isMp4Link);
-  if (!links.length) return;
-  const compact = window.matchMedia('(width < 1024px)').matches;
-  const src = ((compact && links[1]) || links[0]).getAttribute('href');
-  links.forEach((a) => {
-    const p = a.closest('p');
-    if (p && vis.contains(p) && !p.querySelector('picture, img')) p.remove(); else a.remove();
-  });
-
-  const posterImg = vis.querySelector('img');
-  const fallback = posterImg?.closest('picture') || posterImg;
-  const fallbackP = fallback?.closest('p');
-
-  const video = document.createElement('video');
-  video.muted = true;
-  video.setAttribute('muted', '');
-  video.playsInline = true;
-  video.setAttribute('playsinline', '');
-  video.loop = true;
-  video.preload = 'none';
-  video.src = src;
-  if (posterImg) video.poster = posterImg.currentSrc || posterImg.src;
-  const label = posterImg?.getAttribute('alt')?.trim();
-  if (label) video.setAttribute('aria-label', label); else video.setAttribute('aria-hidden', 'true');
-
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'media-video-toggle';
-  const sync = () => {
-    toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
-    toggle.dataset.state = video.paused ? 'paused' : 'playing';
-  };
-  let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const play = () => video.play().catch(sync);
-  toggle.addEventListener('click', () => {
-    userPaused = !video.paused;
-    if (userPaused) video.pause(); else play();
-  });
-  video.addEventListener('play', sync);
-  video.addEventListener('pause', sync);
-  sync();
-
-  const frame = document.createElement('div');
-  frame.className = 'media-video';
-  video.addEventListener('error', () => {
-    video.remove();
-    toggle.remove();
-    frame.classList.add('is-fallback');
-  });
-  if (fallback) {
-    fallback.classList.add('media-video-fallback');
-    frame.append(fallback);
-  }
-  if (fallbackP && !fallbackP.textContent.trim() && !fallbackP.children.length) fallbackP.remove();
-  frame.append(video, toggle);
-  vis.append(frame);
-
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !userPaused) play();
-    else if (!entry.isIntersecting && !video.paused) video.pause();
-  }, { threshold: 0.25 }).observe(frame);
-}
 
 export default function decorate(block) {
   const splitMatch = [...block.classList].map((c) => c.match(SPLIT_RE)).find(Boolean);

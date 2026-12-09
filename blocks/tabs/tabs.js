@@ -1,5 +1,6 @@
 import { BP_TABLET, BP_DESKTOP } from '../../scripts/breakpoints.js';
 import { slug } from '../../scripts/tracking.js';
+import { decorateVideo, isMp4Link } from '../../scripts/media-video.js';
 
 const CITE_PREFIX = /^<cite>\s*/i;
 const BLOCKISH = 'picture, img, h2, h3, h4, h5, h6, p, ul, ol, blockquote';
@@ -53,9 +54,16 @@ export function parseContent(cell) {
   const bodyNodes = [];
   // extra pictures, rendered only by .industry, .questions and .blueberry
   const extraMedia = [];
+  // `.mp4` links, the panel video (horizontal variants)
+  const videoLinks = [];
 
   rest.forEach((el, i) => {
     if (el === heading) return;
+    const mp4 = (el.matches('a') ? [el] : [...el.querySelectorAll('a[href]')]).filter(isMp4Link);
+    if (mp4.length) {
+      videoLinks.push(...mp4);
+      if (!el.querySelector('picture, img')) return;
+    }
     const pic = el.matches('picture, img') ? el : el.querySelector('picture, img');
     if (pic && !media) { media = pic.closest('picture') || pic; return; }
     if (pic) { extraMedia.push(pic.closest('picture') || pic); return; }
@@ -76,6 +84,7 @@ export function parseContent(cell) {
   return {
     media,
     extraMedia,
+    videoLinks,
     eyebrow,
     heading,
     headingTag,
@@ -230,6 +239,7 @@ function buildHorizontalPanel(item, index) {
   const mediaInner = document.createElement('div');
   mediaInner.className = 'tab-media-inner';
   if (item.media) mediaInner.append(item.media);
+  mediaInner.append(...item.videoLinks);
   media.append(mediaInner);
 
   const copy = document.createElement('div');
@@ -288,6 +298,17 @@ function renderHorizontalTabs(block, items) {
     nextBtn.disabled = tablist.scrollLeft >= max;
   };
 
+  // .horizontal.ies below 768px stacks every panel, so the strip acts as an index
+  const stacked = block.classList.contains('horizontal') && block.classList.contains('ies');
+  const mqStack = window.matchMedia('(width < 768px)');
+
+  // only the active panel's video plays, unless panels are stacked
+  const videoUpdates = panels.map((panel) => decorateVideo(panel.querySelector('.tab-media-inner'), {
+    isActive: () => panel.classList.contains('is-active') || (stacked && mqStack.matches),
+  }));
+  const updateVideos = () => videoUpdates.forEach((update) => update());
+  mqStack.addEventListener('change', updateVideos);
+
   const select = (idx, { scroll = true } = {}) => {
     tabButtons.forEach((b, i) => {
       b.classList.toggle('active', i === idx);
@@ -298,6 +319,7 @@ function renderHorizontalTabs(block, items) {
       p.classList.toggle('is-before', i < idx);
       p.classList.toggle('is-after', i > idx);
     });
+    updateVideos();
     if (scroll) tabButtons[idx].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   };
   // no scrollIntoView on load, it would jump the page to the block
@@ -308,9 +330,6 @@ function renderHorizontalTabs(block, items) {
   tablist.addEventListener('scroll', updateArrows, { passive: true });
   window.addEventListener('resize', updateArrows);
 
-  // .horizontal.ies below 768px stacks every panel, so the strip acts as an index
-  const stacked = block.classList.contains('horizontal') && block.classList.contains('ies');
-  const mqStack = window.matchMedia('(width < 768px)');
   let spyLock = 0;
 
   tablist.addEventListener('click', (e) => {
