@@ -8,6 +8,7 @@
  * Variants (status field on the structured-content doc selects the bucket):
  *   .upcoming    events with status "upcoming", soonest first
  *   .on-demand   events with status "on-demand", newest first
+ *   .ies         One Intuit skin; the text authored in the block cell becomes its title
  *
  * date/endDate/time/location/speakers are all optional and rendered as labelled
  * rows only when authored, so an evergreen webinar and a dated conference can
@@ -50,6 +51,12 @@ function eventArrowPayload(el) {
   };
 }
 
+// chevron shared with the cards ies-carousel arrows
+function chevron(direction) {
+  const points = direction === 'prev' ? '5.6,1 1.4,5 5.6,9' : '1.4,1 5.6,5 1.4,9';
+  return `<svg viewBox="0 0 7 10" aria-hidden="true"><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
 function buildCarousel(block, track) {
   const viewport = document.createElement('div');
   viewport.className = 'events-viewport';
@@ -63,13 +70,13 @@ function buildCarousel(block, track) {
   prevBtn.className = 'events-arrow prev';
   prevBtn.setAttribute('aria-label', 'Previous events');
   prevBtn.dataset.trackId = 'cards:previous-events';
-  prevBtn.textContent = '‹';
+  prevBtn.innerHTML = chevron('prev');
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
   nextBtn.className = 'events-arrow next';
   nextBtn.setAttribute('aria-label', 'Next events');
   nextBtn.dataset.trackId = 'cards:next-events';
-  nextBtn.textContent = '›';
+  nextBtn.innerHTML = chevron('next');
   const nav = document.createElement('div');
   nav.className = 'events-nav';
   nav.append(prevBtn, nextBtn);
@@ -88,6 +95,7 @@ function buildCarousel(block, track) {
   }
 
   function updateButtons() {
+    controls.hidden = totalGroups <= 1;
     prevBtn.disabled = current <= 0;
     nextBtn.disabled = current >= totalGroups - 1;
   }
@@ -128,6 +136,7 @@ function buildCarousel(block, track) {
       if (current > totalGroups - 1) current = totalGroups - 1;
       buildDots();
       updateButtons();
+      goTo(current);
     }
     applyTransform();
   }
@@ -245,7 +254,15 @@ function byDate(a, b, newestFirst) {
 export default async function decorate(block) {
   const wantsOnDemand = block.classList.contains('on-demand');
   const status = wantsOnDemand ? 'on-demand' : 'upcoming';
+  // .ies: the authored cell text is the block title (rendered inside the block)
+  const titleText = block.classList.contains('ies') ? block.textContent.trim() : '';
   block.textContent = '';
+  if (titleText) {
+    const heading = document.createElement('h2');
+    heading.className = 'events-title';
+    heading.textContent = titleText;
+    block.append(heading);
+  }
 
   // an untitled row is not a real event (e.g. the /events listing page, which
   // the index glob picks up) — a status default would otherwise show it as blank
@@ -269,7 +286,8 @@ export default async function decorate(block) {
   items.forEach((item) => grid.append(cardHTML(item)));
   block.append(grid);
 
-  if (items.length > eventsPerView()) {
+  // per-view count depends on the viewport, so always build the carousel for 2+ cards
+  if (items.length > 1) {
     grid.classList.add('events-track');
     buildCarousel(block, grid);
   }
