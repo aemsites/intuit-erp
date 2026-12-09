@@ -2078,6 +2078,9 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
 }
 
 @media (width < 768px) {
+  /* eyebrow to h3 is the copy's 8px gap alone; h3 to body stays 8px margin + 8px gap = 16px */
+  .tabs.horizontal.ies .tab-copy .eyebrow { margin-bottom: 0; }
+
   .tabs.horizontal.ies:not(.sticky) .tab-panel-wrap { height: auto !important; }
 
   .tabs.horizontal.ies:not(.sticky) .tab-panel {
