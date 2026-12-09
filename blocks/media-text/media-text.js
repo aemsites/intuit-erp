@@ -27,6 +27,7 @@
  *              eyebrow and an optional trailing text link
  *   .ies.pepper  Pepper band + Blueberry copy; add .checklist for 24px check bullets
  *   .ies.feature  Pepper band, badge eyebrow, square media, pill CTA
+ *   .events    One Intuit events feature row (extends .ies): Date/Time lines, pill CTA
  *   .square    square media, 520/555px desktop columns, no section padding
  *   MP4        `.mp4` link in the media cell plays as a looping video (image = poster)
  *   NN-NN      column width split for the default/reverse rows, e.g. `(70-30)`
@@ -76,7 +77,7 @@ function calloutLead(p) {
   return first;
 }
 
-function buildCopy(textCell, { newTabCta = false } = {}) {
+function buildCopy(textCell, { newTabCta = false, callouts = true } = {}) {
   const copy = document.createElement('div');
   copy.className = 'media-copy';
   if (textCell) [...textCell.childNodes].forEach((n) => copy.append(n));
@@ -103,7 +104,7 @@ function buildCopy(textCell, { newTabCta = false } = {}) {
       }
       return;
     }
-    const lead = calloutLead(p);
+    const lead = callouts ? calloutLead(p) : null;
     if (lead) {
       const callout = document.createElement('div');
       callout.className = 'media-callout';
@@ -163,6 +164,8 @@ const isMediaCell = (c) => !!c.querySelector('picture, img')
   || [...c.querySelectorAll('a[href]')].some(isMp4Link);
 
 export default function decorate(block) {
+  // .events extends the .ies split-row layout
+  if (block.classList.contains('events')) block.classList.add('ies');
   const splitMatch = [...block.classList].map((c) => c.match(SPLIT_RE)).find(Boolean);
   if (splitMatch) block.style.setProperty('--split', `${splitMatch[1]}fr ${splitMatch[2]}fr`);
 
@@ -359,7 +362,8 @@ export default function decorate(block) {
       ? (i % 2 === 0)
       : (mediaAuthoredFirst || i % 2 === 1);
     if (rowReverse) rowEl.classList.add('row-reverse');
-    rowEl.append(buildCopy(textCell, { newTabCta: insideFragment }));
+    // .events keeps authored bold inline (no callout)
+    rowEl.append(buildCopy(textCell, { newTabCta: insideFragment, callouts: !block.classList.contains('events') }));
     if (mediaCell) {
       const vis = document.createElement('div');
       vis.className = 'media-visual';

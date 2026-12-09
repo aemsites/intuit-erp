@@ -1,0 +1,84 @@
+/* reset the first-section styling styles.css gives pages with .event-cards */
+main > .section.banner-events-container,
+main > .section.banner-events-container:first-of-type {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.section.banner-events-container > .banner-events-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.banner-events {
+  --ies-ink: #0d0031;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-m);
+  background-color: var(--ies-ink);
+  background-image: var(--banner-events-bg, url('./events-banner-bg.webp'));
+  background-position: 47.71% 23.18%;
+  background-repeat: no-repeat;
+  background-size: 302.86% 153.32%;
+  color: var(--background-color);
+  text-align: center;
+}
+
+.banner-events .banner-events-copy {
+  width: 100%;
+  max-width: 720px;
+}
+
+.banner-events :is(h1, h2) {
+  margin: 0 0 var(--space-s);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xxl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-none);
+  color: inherit;
+}
+
+.banner-events p {
+  margin: 0;
+  font-size: var(--body-font-size-m);
+  line-height: var(--line-height-m);
+  color: inherit;
+}
+
+@media (width >= 768px) {
+  .banner-events {
+    padding: calc(var(--space-2xl) + var(--space-m)) var(--space-2xl);
+    background-position: 50% 37.41%;
+    background-size: 307.26% 132.56%;
+  }
+}
+
+@media (width >= 1024px) {
+  .banner-events {
+    padding: calc(var(--space-5xl) + var(--space-2xl)) var(--space-2xl);
+    background-position: center;
+    background-size: cover;
+  }
+
+  .banner-events .banner-events-copy {
+    max-width: 900px;
+  }
+
+  .banner-events :is(h1, h2) {
+    margin-bottom: var(--space-m);
+    font-size: 84px;
+  }
+
+  .banner-events p {
+    max-width: 670px;
+    margin-inline: auto;
+  }
+}
+
+.banner-events.custom-bg {
+  background-position: center;
+  background-size: cover;
+}
