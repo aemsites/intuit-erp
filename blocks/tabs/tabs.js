@@ -351,6 +351,11 @@ function renderHorizontalTabs(block, items) {
       spyLock = Date.now() + 900;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       panels[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    } else if (sticky && mqStack.matches) {
+      // a shorter tab can leave the view past its end: bring it back under the stuck strip
+      const stuckAt = parseFloat(getComputedStyle(tabBar).top) || 0;
+      const offset = panelWrap.getBoundingClientRect().top - tabBar.offsetHeight - stuckAt;
+      if (offset < 0) window.scrollBy({ top: offset });
     }
   });
 
