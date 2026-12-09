@@ -1965,7 +1965,9 @@ main > .section.cards-container:has(.cards.ies-product) > .default-content-wrapp
 }
 
 .cards.ies-carousel .cards-track > div {
+  display: flex;
   flex: 0 0 100%;
+  flex-direction: column;
   overflow: hidden;
   border-radius: 38px;
   background: var(--pepper);
@@ -1990,7 +1992,7 @@ main > .section.cards-container:has(.cards.ies-product) > .default-content-wrapp
 
 .cards.ies-carousel .cards-card-body h3 {
   margin: 0;
-  font-size: 28px;
+  font-size: var(--heading-font-size-s);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-s);
   color: #0d0031;
@@ -2065,8 +2067,6 @@ main > .section.cards-container:has(.cards.ies-product) > .default-content-wrapp
 
   .cards.ies-carousel .cards-card-body { gap: 30px; padding: 30px; }
 
-  .cards.ies-carousel .cards-card-body h3 { font-size: var(--heading-font-size-m); }
-
   .cards.ies-carousel .cards-controls { justify-content: flex-end; gap: var(--space-2xl); margin-top: var(--space-2xl); }
 
   .cards.ies-carousel .cards-nav-buttons { display: flex; gap: var(--space-2xl); }
@@ -2080,6 +2080,8 @@ main > .section.cards-container:has(.cards.ies-product) > .default-content-wrapp
   .cards.ies-carousel { margin-top: 0; }
 
   .cards.ies-carousel .cards-track > div { flex-basis: calc((100% - 3 * var(--space-m)) / 4); }
+
+  .cards.ies-carousel .cards-card-body h3 { font-size: var(--heading-font-size-m); }
 }
 
 main > .section.cards-container:has(.cards.ies-showcase) {
