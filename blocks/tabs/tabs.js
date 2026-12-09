@@ -298,9 +298,19 @@ function renderHorizontalTabs(block, items) {
     nextBtn.disabled = tablist.scrollLeft >= max;
   };
 
-  // .horizontal.ies below 768px stacks every panel, so the strip acts as an index
-  const stacked = block.classList.contains('horizontal') && block.classList.contains('ies');
+  // .horizontal.ies below 768px stacks every panel, so the strip acts as an index;
+  // .sticky keeps real tabs there instead: sticky strip, active panel only
+  const horizontalIes = block.classList.contains('horizontal') && block.classList.contains('ies');
+  const sticky = horizontalIes && block.classList.contains('sticky');
+  const stacked = horizontalIes && !sticky;
   const mqStack = window.matchMedia('(width < 768px)');
+
+  const syncHeight = () => {
+    // collapse first: absolutely positioned panels can't report less than the wrapper height
+    panelWrap.style.height = '0px';
+    const heights = panels.map((p) => p.scrollHeight);
+    panelWrap.style.height = `${Math.max(...heights, 0)}px`;
+  };
 
   // only the active panel's video plays, unless panels are stacked
   const videoUpdates = panels.map((panel) => decorateVideo(panel.querySelector('.tab-media-inner'), {
@@ -357,12 +367,6 @@ function renderHorizontalTabs(block, items) {
     panels.forEach((panel) => spy.observe(panel));
   }
 
-  const syncHeight = () => {
-    // collapse first: absolutely positioned panels can't report less than the wrapper height
-    panelWrap.style.height = '0px';
-    const heights = panels.map((p) => p.scrollHeight);
-    panelWrap.style.height = `${Math.max(...heights, 0)}px`;
-  };
   const refresh = () => {
     syncHeight();
     updateArrows();

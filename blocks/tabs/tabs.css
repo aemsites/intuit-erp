@@ -2078,9 +2078,9 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
 }
 
 @media (width < 768px) {
-  .tabs.horizontal.ies .tab-panel-wrap { height: auto !important; }
+  .tabs.horizontal.ies:not(.sticky) .tab-panel-wrap { height: auto !important; }
 
-  .tabs.horizontal.ies .tab-panel {
+  .tabs.horizontal.ies:not(.sticky) .tab-panel {
     position: relative;
     inset: auto;
     opacity: 1;
@@ -2090,10 +2090,10 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
     scroll-margin-top: 80px;
   }
 
-  .tabs.horizontal.ies .tab-panel + .tab-panel { padding-top: var(--space-5xl); }
+  .tabs.horizontal.ies:not(.sticky) .tab-panel + .tab-panel { padding-top: var(--space-5xl); }
 
-  .tabs.horizontal.ies .tab-panel .tab-media-inner,
-  .tabs.horizontal.ies .tab-panel .tab-media-inner :is(img, video) {
+  .tabs.horizontal.ies:not(.sticky) .tab-panel .tab-media-inner,
+  .tabs.horizontal.ies:not(.sticky) .tab-panel .tab-media-inner :is(img, video) {
     transform: none;
     transition: none;
   }
@@ -2124,7 +2124,7 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   .section.tabs-container:has(.tabs.horizontal.ies.square) { --square-section-pb: 0; }
 
   .tabs.horizontal.ies.square .tab-panel,
-  .tabs.horizontal.ies.square .tab-panel + .tab-panel { padding-block: var(--square-panel-py); }
+  .tabs.horizontal.ies.square:not(.sticky) .tab-panel + .tab-panel { padding-block: var(--square-panel-py); }
 }
 
 @media (width >= 768px) {
@@ -2136,6 +2136,24 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
 
   .tabs.horizontal.ies.square .tab-panel {
     grid-template-columns: minmax(0, 520px) minmax(0, 555px);
+  }
+}
+
+/* .horizontal.ies.sticky: below 768px the strip sticks under the nav and only the active panel shows */
+.tabs.horizontal.ies.sticky {
+  --sticky-tabs-top: 56px;
+  --sticky-tabs-bg: var(--background-color);
+}
+
+/* the page's own sticky-nav bar replaces the header nav while it is showing */
+body.sticky-nav-active .tabs.horizontal.ies.sticky { --sticky-tabs-top: var(--sticky-nav-h, 53px); }
+
+@media (width < 768px) {
+  .tabs.horizontal.ies.sticky .tab-bar {
+    position: sticky;
+    top: var(--sticky-tabs-top);
+    z-index: 2;
+    background: var(--sticky-tabs-bg);
   }
 }
 
