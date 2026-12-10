@@ -7,6 +7,8 @@ import { trackAs } from '../../scripts/tracking.js';
  * Variation `expanded` (e.g. `Disclosure (expanded)`, `Disclosure (white, expanded)`):
  * renders the note as static content — title + always-visible body, no
  * <details>/<summary>, no caret, no expand/collapse tracking. Combines with `light` / `white`.
+ * Variation `blueberry`: dark navy (#0b1f3a) bar, left-aligned legal copy;
+ * combines with `expanded`.
  * CSS: blocks/disclosure/disclosure.css
  */
 let disclosureSeq = 0;

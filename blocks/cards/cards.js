@@ -17,6 +17,9 @@
  *               image tiles with title + body; the image is the finished tile art
  *   .ies-grid   image + title + body grid, 3-up / 2-up / 1-up; the section's h2 + p
  *               above it are the centred title and subtitle
+ *   .ies-numbered  six white bordered cards in a 1 / 2 / 3-up grid: an italic-only
+ *               paragraph (e.g. 01) is the numbered eyebrow, then title + body. The first
+ *               row (single cell: heading + optional subtitle) is the centred header.
  *   .ies-carousel  pepper cards with an inset photo and "Read more" link in a
  *               scrolling row; use on its own, not with .carousel/.dark
  *   .tinted.stat  tinted cards; an optional first row with a single heading
@@ -298,8 +301,8 @@ export default function decorate(block) {
   const isStat = block.classList.contains('tinted') && block.classList.contains('stat');
   const sectionTitle = isStat ? takeTitleRow(block) : null;
   const isShowcase = block.classList.contains('ies-showcase');
-  const productHeader = block.classList.contains('ies-product') || isShowcase
-    ? takeProductHeader(block) : null;
+  const hasProductHeader = isShowcase || ['ies-product', 'ies-numbered'].some((c) => block.classList.contains(c));
+  const productHeader = hasProductHeader ? takeProductHeader(block) : null;
   // two paragraphs before the title: the first becomes the pill badge
   const headerEyebrows = productHeader?.querySelectorAll('.cards-header-eyebrow');
   if (isShowcase && headerEyebrows?.length > 1) {

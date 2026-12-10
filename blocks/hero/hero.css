@@ -1636,3 +1636,22 @@ body.author-guide .hero .hero-copy .hero-lede {
   background-color: #0d0031;
   color: #fff;
 }
+
+/* .blue-accent: opt-in blue (--info) eyebrow and list bullets */
+.section.hero-container .hero.blue-accent .hero-copy .hero-eyebrow { color: var(--info); }
+
+.hero.blue-accent .hero-copy li::marker { color: var(--info); }
+
+/* .blue-accent: IES eyebrow scale, 12px on mobile and 14px from tablet up */
+.hero.blue-accent .hero-copy .hero-eyebrow {
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: 1.56px;
+}
+
+@media (width >= 768px) {
+  .hero.blue-accent .hero-copy .hero-eyebrow {
+    font-size: 14px;
+    letter-spacing: 1.82px;
+  }
+}

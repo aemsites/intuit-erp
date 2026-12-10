@@ -19,6 +19,10 @@
  *   single bordered white box on the page background, columns split by dividers.
  * .stat-band.ies: the same static grid as .dark, with the segment shown as an
  *   eyebrow above the number.
+ * .stat-band.ies.white-cards: the ies grid with white bordered cards and any number of
+ *   stats (up to 4 per row). An optional first row with a heading is the header: a paragraph
+ *   before the heading is the eyebrow, paragraphs after it the subtitle. A trailing row
+ *   without a bold number is the footnote.
  * .stat-band.ies.carousel: the ies cards as an auto-advancing carousel
  *   (4 / 2 / 1 cards per view, new page every 5s).
  * .stat-band.plain (research guide stat trios): number/description —
@@ -310,6 +314,22 @@ function buildAutoCarousel(block, track) {
   new ResizeObserver(() => { if (viewport.clientWidth) measure(); }).observe(viewport);
 }
 
+/**
+ * Tags a `.white-cards` header cell: paragraphs before the heading are the eyebrow,
+ * paragraphs after it the subtitle.
+ * @param {Element} title the `.stats-title` wrapper
+ */
+function tagHeader(title) {
+  const heading = title.querySelector('h1, h2, h3, h4, h5');
+  const nodes = [...title.children];
+  const at = nodes.indexOf(heading);
+  nodes.forEach((el, i) => {
+    if (!el.textContent.trim()) el.remove();
+    else if (at < 0 || el === heading) el.classList.add('stats-heading');
+    else el.classList.add(i < at ? 'stats-eyebrow' : 'stats-subtitle');
+  });
+}
+
 export default function decorate(block) {
   if (block.classList.contains('white')) block.classList.add('dark', 'blueberry');
   const rows = [...block.children];
@@ -383,12 +403,13 @@ export default function decorate(block) {
     && (ies || ['dark', 'light', 'simple'].some((v) => block.classList.contains(v)));
   const track = document.createElement('div');
   track.className = staticGrid ? 'stats-grid' : 'stats-track';
+  const whiteCards = ies && block.classList.contains('white-cards');
 
   // .blueberry: a heading row is the title, a row without a bold number is the footnote
   let title = null;
   let foot = null;
   let statRows = rows;
-  if (block.classList.contains('blueberry')) {
+  if (block.classList.contains('blueberry') || whiteCards) {
     statRows = rows.filter((row) => {
       const [cell] = [...row.children];
       if (!cell) return false;
@@ -396,6 +417,7 @@ export default function decorate(block) {
         title = document.createElement('div');
         title.className = 'stats-title';
         title.append(...cell.childNodes);
+        if (whiteCards) tagHeader(title);
         return false;
       }
       if (!parseStatRow(cell).numberText && cell.textContent.trim()) {
@@ -459,6 +481,7 @@ export default function decorate(block) {
     track.append(stat);
   });
 
+  if (whiteCards) block.style.setProperty('--stat-cols', Math.min(track.children.length, 4));
   block.replaceChildren(...[title, track, foot].filter(Boolean));
 
   if (carousel) buildAutoCarousel(block, track);
