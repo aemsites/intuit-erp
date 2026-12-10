@@ -550,7 +550,10 @@ function renderVerticalAccordion(block, items) {
     if (item.media) {
       const itemMedia = document.createElement('div');
       itemMedia.className = 'vt-item-media';
-      itemMedia.append(item.media.cloneNode(true));
+      // optional 2nd picture = mobile/tablet image for the stacked layout
+      const [mobilePic] = item.extraMedia;
+      if (mobilePic) itemMedia.classList.add('has-mobile-pic');
+      itemMedia.append((mobilePic || item.media).cloneNode(true));
       region.append(itemMedia);
     }
 

@@ -728,6 +728,9 @@ main > .section:where(.tabs-container:has(.tabs.ies)) { margin: 0; padding: var(
   border-radius: 30px;
 }
 
+/* authored mobile picture keeps its own proportions */
+.tabs.vertical.ies .vt-acc.is-stacked .vt-item-media.has-mobile-pic img { aspect-ratio: auto; }
+
 .tabs.vertical.ies .vt-acc.is-stacked ~ .vt-media-col { display: none; }
 
 @media (width < 1024px) {
