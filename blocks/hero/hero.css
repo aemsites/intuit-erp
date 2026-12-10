@@ -1655,3 +1655,41 @@ body.author-guide .hero .hero-copy .hero-lede {
     letter-spacing: 1.82px;
   }
 }
+
+/* .ies.pills: a list in the copy renders as translucent outline pills (report titles) */
+.hero.ies.pills .hero-copy ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0 0 var(--space-m);
+  list-style: none;
+}
+
+.hero.ies.pills .hero-copy li {
+  margin: 0;
+  padding: 0;
+}
+
+.hero.ies.pills .hero-copy li > a,
+.hero.ies.pills .hero-copy li:not(:has(a)) {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-size: var(--body-font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.hero.ies.pills .hero-copy li > a:hover,
+.hero.ies.pills .hero-copy li > a:focus-visible {
+  border-color: rgb(255 255 255 / 60%);
+  background: rgb(255 255 255 / 20%);
+}
+
+/* .blue-accent on a dark section: the Figma light blue (#9cc0ff), readable on navy */
+.section.hero-container.dark-background .hero.blue-accent .hero-copy .hero-eyebrow { color: #9cc0ff; }
