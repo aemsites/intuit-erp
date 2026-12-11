@@ -2085,9 +2085,9 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   /* eyebrow to h3 is the copy's 8px gap alone; h3 to body stays 8px margin + 8px gap = 16px */
   .tabs.horizontal.ies .tab-copy .eyebrow { margin-bottom: 0; }
 
-  .tabs.horizontal.ies:not(.sticky) .tab-panel-wrap { height: auto !important; }
+  .tabs.horizontal.ies .tab-panel-wrap { height: auto !important; }
 
-  .tabs.horizontal.ies:not(.sticky) .tab-panel {
+  .tabs.horizontal.ies .tab-panel {
     position: relative;
     inset: auto;
     opacity: 1;
@@ -2097,10 +2097,10 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
     scroll-margin-top: 80px;
   }
 
-  .tabs.horizontal.ies:not(.sticky) .tab-panel + .tab-panel { padding-top: var(--space-5xl); }
+  .tabs.horizontal.ies .tab-panel + .tab-panel { padding-top: var(--space-5xl); }
 
-  .tabs.horizontal.ies:not(.sticky) .tab-panel .tab-media-inner,
-  .tabs.horizontal.ies:not(.sticky) .tab-panel .tab-media-inner :is(img, video) {
+  .tabs.horizontal.ies .tab-panel .tab-media-inner,
+  .tabs.horizontal.ies .tab-panel .tab-media-inner :is(img, video) {
     transform: none;
     transition: none;
   }
@@ -2131,7 +2131,7 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   .section.tabs-container:has(.tabs.horizontal.ies.square) { --square-section-pb: 0; }
 
   .tabs.horizontal.ies.square .tab-panel,
-  .tabs.horizontal.ies.square:not(.sticky) .tab-panel + .tab-panel { padding-block: var(--square-panel-py); }
+  .tabs.horizontal.ies.square .tab-panel + .tab-panel { padding-block: var(--square-panel-py); }
 }
 
 @media (width >= 768px) {
@@ -2146,11 +2146,12 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   }
 }
 
-/* .horizontal.ies.sticky: below 768px the strip sticks under the nav and only the active panel shows */
+/* .horizontal.ies.sticky: below 768px the strip of anchor links sticks under the nav while every panel stays stacked */
 .tabs.horizontal.ies.sticky {
   --sticky-tabs-top: 56px;
   --sticky-tabs-bg: var(--background-color);
   --sticky-tabs-panel-py: 60px;
+  --sticky-tabs-bar-h: 64px;
 }
 
 /* the page's own sticky-nav bar replaces the header nav while it is showing */
@@ -2163,15 +2164,20 @@ body.sticky-nav-active .tabs.horizontal.ies.sticky { --sticky-tabs-top: var(--st
     z-index: 2;
     background: var(--sticky-tabs-bg);
   }
+
+  /* an anchor jump lands the panel under the stuck strip */
+  .tabs.horizontal.ies.sticky .tab-panel { scroll-margin-top: calc(var(--sticky-tabs-top) + var(--sticky-tabs-bar-h)); }
 }
 
-/* mobile and tablet: each tab is sized by its own content with 60px above and below */
+/* mobile and tablet: each panel is sized by its own content with 60px above and below */
 @media (width < 1024px) {
   .section.tabs-container:has(.tabs.horizontal.ies.sticky) { padding-bottom: 0; }
 
   .tabs.horizontal.ies.sticky .tab-panel { padding-block: var(--sticky-tabs-panel-py); }
+}
 
-  /* the active tab stays in flow and sizes the wrapper, so every tab ends 60px after its content */
+/* tablet keeps real tabs: the active one stays in flow and sizes the wrapper, so every tab ends 60px after its content */
+@media (768px <= width < 1024px) {
   .tabs.horizontal.ies.sticky .tab-panel-wrap { height: auto !important; }
 
   .tabs.horizontal.ies.sticky .tab-panel.is-active { position: relative; }
