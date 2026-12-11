@@ -298,8 +298,7 @@ function renderHorizontalTabs(block, items) {
     nextBtn.disabled = tablist.scrollLeft >= max;
   };
 
-  // .horizontal.ies below 768px stacks every panel, so the strip acts as an index of anchor links
-  // (.sticky only makes that strip stick under the nav)
+  // .horizontal.ies below 768px stacks every panel; the strip becomes anchor links
   const stacked = block.classList.contains('horizontal') && block.classList.contains('ies');
   const mqStack = window.matchMedia('(width < 768px)');
 

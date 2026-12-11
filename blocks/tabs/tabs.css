@@ -2075,7 +2075,6 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
 
   .tabs.horizontal.ies .tab-media { grid-row: 1; grid-column: 1; }
 
-  /* the headline scales with its column so authored line breaks hold when the columns shrink */
   .tabs.horizontal.ies .tab-copy { grid-row: 1; grid-column: 2; gap: var(--space-m); container-type: inline-size; }
 
   .tabs.horizontal.ies .tab-h3 { margin: 0; font-size: min(40px, 6.8cqw); color: #000730; }
@@ -2146,7 +2145,7 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   }
 }
 
-/* .horizontal.ies.sticky: below 768px the strip of anchor links sticks under the nav while every panel stays stacked */
+/* .horizontal.ies.sticky: below 768px the anchor strip sticks under the nav */
 .tabs.horizontal.ies.sticky {
   --sticky-tabs-top: 56px;
   --sticky-tabs-bg: var(--background-color);
@@ -2165,18 +2164,15 @@ body.sticky-nav-active .tabs.horizontal.ies.sticky { --sticky-tabs-top: var(--st
     background: var(--sticky-tabs-bg);
   }
 
-  /* an anchor jump lands the panel under the stuck strip */
   .tabs.horizontal.ies.sticky .tab-panel { scroll-margin-top: calc(var(--sticky-tabs-top) + var(--sticky-tabs-bar-h)); }
 }
 
-/* mobile and tablet: each panel is sized by its own content with 60px above and below */
 @media (width < 1024px) {
   .section.tabs-container:has(.tabs.horizontal.ies.sticky) { padding-bottom: 0; }
 
   .tabs.horizontal.ies.sticky .tab-panel { padding-block: var(--sticky-tabs-panel-py); }
 }
 
-/* mobile anchors: 40px under the strip, 60px between panels, 60px after the last one */
 @media (width < 768px) {
   .tabs.horizontal.ies.sticky .tab-panel:first-child { padding-block: 40px 0; }
 
@@ -2184,13 +2180,11 @@ body.sticky-nav-active .tabs.horizontal.ies.sticky { --sticky-tabs-top: var(--st
 
   .tabs.horizontal.ies.sticky .tab-panel:last-child { padding-bottom: var(--sticky-tabs-panel-py); }
 
-  /* anchor jumps land the panel's content 40px under the strip */
   .tabs.horizontal.ies.sticky .tab-panel + .tab-panel {
     scroll-margin-top: calc(var(--sticky-tabs-top) + var(--sticky-tabs-bar-h) - (var(--sticky-tabs-panel-py) - 40px));
   }
 }
 
-/* tablet keeps real tabs: the active one stays in flow and sizes the wrapper, so every tab ends 60px after its content */
 @media (768px <= width < 1024px) {
   .tabs.horizontal.ies.sticky .tab-panel-wrap { height: auto !important; }
 
