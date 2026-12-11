@@ -154,6 +154,88 @@ main .section.video-container {
   }
 }
 
+/* ies-feature: pepper band */
+main > .section.video-container:has(.video.ies-feature) {
+  padding-block: 60px;
+  background: var(--pepper);
+}
+
+.video.ies-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1210px;
+  margin-inline: auto;
+}
+
+.video.ies-feature .video-feature-media { order: -1; }
+
+.video.ies-feature .video-feature-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  color: #000730;
+  text-wrap: wrap;
+}
+
+.video.ies-feature .video-preview {
+  aspect-ratio: 335 / 222;
+  border-radius: 30px;
+  background: #883f1c;
+  box-shadow: none;
+}
+
+.video.ies-feature .video-preview .video-play {
+  width: 80px;
+  height: 80px;
+  border: 1px solid #fff;
+  background: rgb(255 255 255 / 70%);
+  box-shadow: 0 10px 32px -14px rgb(35 108 255 / 15%);
+  backdrop-filter: blur(13px);
+}
+
+.video.ies-feature .video-preview .video-play::after {
+  border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent #1c1c1c;
+  transform: translateX(2px);
+}
+
+@media (width < 768px) {
+  .video.ies-feature .video-preview .video-play { width: 60px; height: 60px; }
+
+  .video.ies-feature .video-preview .video-play::after { border-width: 8px 0 8px 12px; }
+}
+
+@media (width >= 1024px) {
+  main > .section.video-container:has(.video.ies-feature) { padding-block: 80px; }
+
+  .video.ies-feature {
+    flex-direction: row;
+    gap: clamp(40px, 7.8vw, 100px);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video.ies-feature > * { flex: 0 1 555px; min-width: 0; }
+
+  .video.ies-feature .video-feature-media { order: 0; }
+
+  .video.ies-feature .video-feature-title { font-size: 40px; line-height: 1.2; }
+
+  .video.ies-feature .video-preview {
+    aspect-ratio: 555 / 368;
+    border-radius: 38px;
+  }
+
+  .video.ies-feature .video-preview .video-play { width: 100px; height: 100px; }
+
+  .video.ies-feature .video-preview .video-play::after {
+    border-width: 12px 0 12px 20px;
+    transform: translateX(3px);
+  }
+}
+
 /* lightbox modal */
 .video-modal-overlay {
   position: fixed;

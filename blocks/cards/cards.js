@@ -18,7 +18,8 @@
  *   .ies-grid   image + title + body grid, 3-up / 2-up / 1-up; the section's h2 + p
  *               above it are the centred title and subtitle
  *   .ies-carousel  pepper cards with an inset photo and "Read more" link in a
- *               scrolling row; use on its own, not with .carousel/.dark
+ *               scrolling row; use on its own, not with .carousel/.dark. A leading
+ *               single-cell heading row renders as the title inside the block.
  *   .tinted.stat  tinted cards; an optional first row with a single heading
  *               cell becomes the section title, a card without an image a stat
  * .carousel/.boxed combine with the .accent/.dark tone classes (section
@@ -297,6 +298,7 @@ export default function decorate(block) {
   const isIcons = block.classList.contains('icons') || block.classList.contains('ies');
   const isStat = block.classList.contains('tinted') && block.classList.contains('stat');
   const sectionTitle = isStat ? takeTitleRow(block) : null;
+  const inlineTitle = block.classList.contains('ies-carousel') ? takeTitleRow(block) : null;
   const isShowcase = block.classList.contains('ies-showcase');
   const productHeader = block.classList.contains('ies-product') || isShowcase
     ? takeProductHeader(block) : null;
@@ -378,6 +380,7 @@ export default function decorate(block) {
   if (SCROLL_SHAPE_CLASSES.some((c) => block.classList.contains(c))) {
     enhanceScroll(block);
   }
+  if (inlineTitle) block.prepend(inlineTitle);
 
   // the camera-focus cursor is for photo carousels only, not content cards
   if (block.classList.contains('carousel')

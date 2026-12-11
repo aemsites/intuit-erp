@@ -4,6 +4,8 @@
  * (poster + play → player) and the site's existing testimonial.video lightbox.
  * The `inline` variant (`Video (inline)`) swaps the poster for the player in
  * place instead of opening the lightbox.
+ * The `ies-feature` variant is a pepper band: one row, two cells — the headline,
+ * and the poster image + video link.
  *
  * Primary path is the autoblock: scripts.js buildVideoAutoBlocks() turns a
  * section-level paragraph that is only a link to a video host (YouTube/Vimeo),
@@ -62,6 +64,18 @@ function playInline(preview, embedUrl, title) {
   preview.removeAttribute('aria-label');
 }
 
+// ies-feature: the headline is the cell without the video link/poster
+function takeFeatureTitle(block) {
+  const cell = [...block.querySelectorAll(':scope > div > div')]
+    .find((c) => !c.querySelector('a[href], picture, img') && c.textContent.trim());
+  if (!cell) return null;
+  const source = cell.querySelector('h1, h2, h3, h4, h5, h6, p') || cell;
+  const title = document.createElement('h2');
+  title.className = 'video-feature-title';
+  title.innerHTML = source.innerHTML;
+  return title;
+}
+
 /**
  * Block entry point.
  * @param {Element} block the video block element
@@ -112,7 +126,15 @@ export default function decorate(block) {
     caption.addEventListener('click', open);
     nodes.push(caption);
   }
-  block.replaceChildren(...nodes);
+  if (block.classList.contains('ies-feature')) {
+    const title = takeFeatureTitle(block);
+    const media = document.createElement('div');
+    media.className = 'video-feature-media';
+    media.append(preview);
+    block.replaceChildren(...(title ? [title] : []), media);
+  } else {
+    block.replaceChildren(...nodes);
+  }
 
   // Play control -> video:started / ui_object=video (a video LINK derives video:engaged).
   // Id off the video source (stable, per-video, authorable) since the control is a
