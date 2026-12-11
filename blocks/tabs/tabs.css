@@ -2075,9 +2075,10 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
 
   .tabs.horizontal.ies .tab-media { grid-row: 1; grid-column: 1; }
 
-  .tabs.horizontal.ies .tab-copy { grid-row: 1; grid-column: 2; gap: var(--space-m); }
+  /* the headline scales with its column so authored line breaks hold when the columns shrink */
+  .tabs.horizontal.ies .tab-copy { grid-row: 1; grid-column: 2; gap: var(--space-m); container-type: inline-size; }
 
-  .tabs.horizontal.ies .tab-h3 { margin: 0; font-size: 40px; color: #000730; }
+  .tabs.horizontal.ies .tab-h3 { margin: 0; font-size: min(40px, 6.8cqw); color: #000730; }
 }
 
 @media (width < 768px) {
