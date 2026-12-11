@@ -298,11 +298,8 @@ function renderHorizontalTabs(block, items) {
     nextBtn.disabled = tablist.scrollLeft >= max;
   };
 
-  // .horizontal.ies below 768px stacks every panel, so the strip acts as an index;
-  // .sticky keeps real tabs there instead: sticky strip, active panel only
-  const horizontalIes = block.classList.contains('horizontal') && block.classList.contains('ies');
-  const sticky = horizontalIes && block.classList.contains('sticky');
-  const stacked = horizontalIes && !sticky;
+  // .horizontal.ies below 768px stacks every panel; the strip becomes anchor links
+  const stacked = block.classList.contains('horizontal') && block.classList.contains('ies');
   const mqStack = window.matchMedia('(width < 768px)');
 
   const syncHeight = () => {
@@ -351,11 +348,6 @@ function renderHorizontalTabs(block, items) {
       spyLock = Date.now() + 900;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       panels[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    } else if (sticky && mqStack.matches) {
-      // a shorter tab can leave the view past its end: bring it back under the stuck strip
-      const stuckAt = parseFloat(getComputedStyle(tabBar).top) || 0;
-      const offset = panelWrap.getBoundingClientRect().top - tabBar.offsetHeight - stuckAt;
-      if (offset < 0) window.scrollBy({ top: offset });
     }
   });
 

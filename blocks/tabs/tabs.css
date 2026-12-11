@@ -2050,6 +2050,14 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   .tabs.horizontal.ies .tab-h3 { font-size: 28px; line-height: var(--line-height-xs); }
 }
 
+@media (768px <= width < 1024px) {
+  .section.tabs-container:has(.tabs.horizontal.ies) > .default-content-wrapper { padding-inline: 60px; }
+
+  .section.tabs-container:has(.tabs.horizontal.ies) > .default-content-wrapper > h2 { font-size: 34px; line-height: 1.2; }
+
+  .section.tabs-container:has(.tabs.horizontal.ies) > .default-content-wrapper > p { font-size: var(--body-m); line-height: var(--line-height-m); }
+}
+
 @media (width >= 1024px) {
   .tabs-container:has(.tabs.horizontal.ies) { padding: var(--space-2xl) 0; }
 
@@ -2075,18 +2083,18 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
 
   .tabs.horizontal.ies .tab-media { grid-row: 1; grid-column: 1; }
 
-  .tabs.horizontal.ies .tab-copy { grid-row: 1; grid-column: 2; gap: var(--space-m); }
+  .tabs.horizontal.ies .tab-copy { grid-row: 1; grid-column: 2; gap: var(--space-m); container-type: inline-size; }
 
-  .tabs.horizontal.ies .tab-h3 { margin: 0; font-size: 40px; color: #000730; }
+  .tabs.horizontal.ies .tab-h3 { margin: 0; font-size: min(40px, 6.8cqw); color: #000730; }
 }
 
 @media (width < 768px) {
   /* eyebrow to h3 is the copy's 8px gap alone; h3 to body stays 8px margin + 8px gap = 16px */
   .tabs.horizontal.ies .tab-copy .eyebrow { margin-bottom: 0; }
 
-  .tabs.horizontal.ies:not(.sticky) .tab-panel-wrap { height: auto !important; }
+  .tabs.horizontal.ies .tab-panel-wrap { height: auto !important; }
 
-  .tabs.horizontal.ies:not(.sticky) .tab-panel {
+  .tabs.horizontal.ies .tab-panel {
     position: relative;
     inset: auto;
     opacity: 1;
@@ -2096,10 +2104,10 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
     scroll-margin-top: 80px;
   }
 
-  .tabs.horizontal.ies:not(.sticky) .tab-panel + .tab-panel { padding-top: var(--space-5xl); }
+  .tabs.horizontal.ies .tab-panel + .tab-panel { padding-top: var(--space-5xl); }
 
-  .tabs.horizontal.ies:not(.sticky) .tab-panel .tab-media-inner,
-  .tabs.horizontal.ies:not(.sticky) .tab-panel .tab-media-inner :is(img, video) {
+  .tabs.horizontal.ies .tab-panel .tab-media-inner,
+  .tabs.horizontal.ies .tab-panel .tab-media-inner :is(img, video) {
     transform: none;
     transition: none;
   }
@@ -2130,7 +2138,7 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   .section.tabs-container:has(.tabs.horizontal.ies.square) { --square-section-pb: 0; }
 
   .tabs.horizontal.ies.square .tab-panel,
-  .tabs.horizontal.ies.square:not(.sticky) .tab-panel + .tab-panel { padding-block: var(--square-panel-py); }
+  .tabs.horizontal.ies.square .tab-panel + .tab-panel { padding-block: var(--square-panel-py); }
 }
 
 @media (width >= 768px) {
@@ -2145,11 +2153,12 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   }
 }
 
-/* .horizontal.ies.sticky: below 768px the strip sticks under the nav and only the active panel shows */
+/* .horizontal.ies.sticky: below 768px the anchor strip sticks under the nav */
 .tabs.horizontal.ies.sticky {
   --sticky-tabs-top: 56px;
   --sticky-tabs-bg: var(--background-color);
   --sticky-tabs-panel-py: 60px;
+  --sticky-tabs-bar-h: 58px;
 }
 
 /* the page's own sticky-nav bar replaces the header nav while it is showing */
@@ -2162,15 +2171,29 @@ body.sticky-nav-active .tabs.horizontal.ies.sticky { --sticky-tabs-top: var(--st
     z-index: 2;
     background: var(--sticky-tabs-bg);
   }
+
+  .tabs.horizontal.ies.sticky .tab-panel { scroll-margin-top: calc(var(--sticky-tabs-top) + var(--sticky-tabs-bar-h)); }
 }
 
-/* mobile and tablet: each tab is sized by its own content with 60px above and below */
 @media (width < 1024px) {
   .section.tabs-container:has(.tabs.horizontal.ies.sticky) { padding-bottom: 0; }
 
   .tabs.horizontal.ies.sticky .tab-panel { padding-block: var(--sticky-tabs-panel-py); }
+}
 
-  /* the active tab stays in flow and sizes the wrapper, so every tab ends 60px after its content */
+@media (width < 768px) {
+  .tabs.horizontal.ies.sticky .tab-panel:first-child { padding-block: 40px 0; }
+
+  .tabs.horizontal.ies.sticky .tab-panel + .tab-panel { padding-block: var(--sticky-tabs-panel-py) 0; }
+
+  .tabs.horizontal.ies.sticky .tab-panel:last-child { padding-bottom: var(--sticky-tabs-panel-py); }
+
+  .tabs.horizontal.ies.sticky .tab-panel + .tab-panel {
+    scroll-margin-top: calc(var(--sticky-tabs-top) + var(--sticky-tabs-bar-h) - (var(--sticky-tabs-panel-py) - 40px));
+  }
+}
+
+@media (768px <= width < 1024px) {
   .tabs.horizontal.ies.sticky .tab-panel-wrap { height: auto !important; }
 
   .tabs.horizontal.ies.sticky .tab-panel.is-active { position: relative; }
