@@ -2050,6 +2050,14 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   .tabs.horizontal.ies .tab-h3 { font-size: 28px; line-height: var(--line-height-xs); }
 }
 
+@media (768px <= width < 1024px) {
+  .section.tabs-container:has(.tabs.horizontal.ies) > .default-content-wrapper { padding-inline: 60px; }
+
+  .section.tabs-container:has(.tabs.horizontal.ies) > .default-content-wrapper > h2 { font-size: 34px; line-height: 1.2; }
+
+  .section.tabs-container:has(.tabs.horizontal.ies) > .default-content-wrapper > p { font-size: var(--body-m); line-height: var(--line-height-m); }
+}
+
 @media (width >= 1024px) {
   .tabs-container:has(.tabs.horizontal.ies) { padding: var(--space-2xl) 0; }
 
