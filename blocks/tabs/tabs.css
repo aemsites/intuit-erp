@@ -2176,6 +2176,20 @@ body.sticky-nav-active .tabs.horizontal.ies.sticky { --sticky-tabs-top: var(--st
   .tabs.horizontal.ies.sticky .tab-panel { padding-block: var(--sticky-tabs-panel-py); }
 }
 
+/* mobile anchors: 40px under the strip, 60px between panels, 60px after the last one */
+@media (width < 768px) {
+  .tabs.horizontal.ies.sticky .tab-panel:first-child { padding-block: 40px 0; }
+
+  .tabs.horizontal.ies.sticky .tab-panel + .tab-panel { padding-block: var(--sticky-tabs-panel-py) 0; }
+
+  .tabs.horizontal.ies.sticky .tab-panel:last-child { padding-bottom: var(--sticky-tabs-panel-py); }
+
+  /* anchor jumps land the panel's content 40px under the strip */
+  .tabs.horizontal.ies.sticky .tab-panel + .tab-panel {
+    scroll-margin-top: calc(var(--sticky-tabs-top) + var(--sticky-tabs-bar-h) - (var(--sticky-tabs-panel-py) - 40px));
+  }
+}
+
 /* tablet keeps real tabs: the active one stays in flow and sizes the wrapper, so every tab ends 60px after its content */
 @media (768px <= width < 1024px) {
   .tabs.horizontal.ies.sticky .tab-panel-wrap { height: auto !important; }
