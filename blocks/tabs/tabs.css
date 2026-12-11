@@ -2151,7 +2151,7 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   --sticky-tabs-top: 56px;
   --sticky-tabs-bg: var(--background-color);
   --sticky-tabs-panel-py: 60px;
-  --sticky-tabs-bar-h: 64px;
+  --sticky-tabs-bar-h: 58px;
 }
 
 /* the page's own sticky-nav bar replaces the header nav while it is showing */
