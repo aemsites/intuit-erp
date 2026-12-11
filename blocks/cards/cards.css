@@ -2089,6 +2089,16 @@ main > .section.cards-container:has(.cards.ies-product) > .default-content-wrapp
   .cards.ies-carousel .cards-nav-buttons { display: flex; gap: var(--space-2xl); }
 }
 
+@media (768px <= width < 1024px) {
+  .cards.ies-carousel .cards-controls { justify-content: center; }
+
+  .cards.ies-carousel .cards-nav-buttons { display: none; }
+
+  .cards.ies-carousel .cards-dots { gap: 22px; }
+
+  .cards.ies-carousel .cards-dot { width: 10px; height: 10px; }
+}
+
 @media (width >= 1024px) {
   .section.cards-container:has(.cards.ies-carousel) { padding-block: var(--space-2xl); }
 

@@ -2058,6 +2058,19 @@ main > .section.tabs-container:has(.tabs.vertical-panel.dark.blueberry) > .defau
   .section.tabs-container:has(.tabs.horizontal.ies) > .default-content-wrapper > p { font-size: var(--body-m); line-height: var(--line-height-m); }
 }
 
+@media (768px <= width < 1024px) {
+  .tabs.horizontal.ies .tab-bar { padding-inline: 40px; }
+
+  .tabs.horizontal.ies > .tab-bar > .tabs { width: 100%; gap: var(--space-m); }
+
+  .tabs.horizontal.ies .tab {
+    flex: 1 1 0;
+    padding-inline: 0;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 @media (width >= 1024px) {
   .tabs-container:has(.tabs.horizontal.ies) { padding: var(--space-2xl) 0; }
 
