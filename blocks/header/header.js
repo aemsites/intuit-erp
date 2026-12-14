@@ -309,6 +309,11 @@ export default async function decorate(block) {
   const eventsHTML = eventsBarHTML();
   const secondaryHTML = secondaryNavHTML(resourcesItem);
   block.innerHTML = chromeHTML(stripHTML, logoHTML, navMainHTML, eventsHTML, secondaryHTML);
+  // The two header logos are in the initial viewport; authored <img> default to
+  // loading="lazy", which delays them until after layout (flagged by WebPageTest).
+  block.querySelectorAll('.nav-logo img, .ies-topstrip .bs-logo:first-child img').forEach((img) => {
+    img.loading = 'eager';
+  });
   block.classList.toggle('has-events-bar', !!eventsHTML);
   block.classList.toggle('has-secondary-nav', !!secondaryHTML);
   block.closest('header')?.classList.toggle('has-secondary-nav', !!secondaryHTML);
