@@ -1,6 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
-import { trackAs } from '../../scripts/tracking.js';
+import { trackAs, stampTrail } from '../../scripts/tracking.js';
 
 const DEFAULT_FORM_FRAGMENT = '/fragments/schedule-call';
 const DASHBOARD_LOTTIE_PATHS = ['/', '/index'];
@@ -299,16 +299,58 @@ function buildBackgroundVideo(srcs, fallbacks) {
   return { bg, toggle, start: play };
 }
 
-async function leadCard(path) {
+/**
+ * Returns the form card immediately (a fixed-height skeleton) and fills it in later.
+ * The fragment + form block pull in several serial requests (fragment HTML, form.js/css,
+ * placeholders, site-config) plus Marketo/reCAPTCHA; awaiting them here held the whole
+ * first section, and therefore first paint, behind them. The skeleton reserves the form's
+ * height (see .hero-form.is-loading) so the swap doesn't shift layout.
+ * @param {string} path form fragment path
+ * @returns {HTMLDivElement}
+ */
+function leadCard(path) {
   const wrap = document.createElement('div');
-  wrap.className = 'hero-form';
+  wrap.className = 'hero-form is-loading';
   wrap.innerHTML = '<p class="hero-form-loading">Loading…</p>';
-  const fragment = await loadFragment(path || DEFAULT_FORM_FRAGMENT);
-  if (fragment) {
-    wrap.replaceChildren(...fragment.childNodes);
-  } else {
-    wrap.querySelector('.hero-form-loading').textContent = 'Sorry, something went wrong loading this form. Please try again.';
-  }
+
+  const fill = async () => {
+    const fragment = await loadFragment(path || DEFAULT_FORM_FRAGMENT);
+    if (fragment) {
+      wrap.replaceChildren(...fragment.childNodes);
+      // The page-wide passes in loadLazy may have run before this content existed.
+      // eslint-disable-next-line import/no-cycle
+      import('../../scripts/scripts.js')
+        .then(({ decorateExternalLinks }) => decorateExternalLinks(wrap))
+        .catch(() => {});
+      stampTrail(wrap);
+      import('../../scripts/schedule-modal.js')
+        .then(({ bindScheduleLinks }) => bindScheduleLinks(wrap))
+        .catch(() => {});
+    } else {
+      wrap.querySelector('.hero-form-loading').textContent = 'Sorry, something went wrong loading this form. Please try again.';
+    }
+
+    // form.js only embeds the Marketo form once its block nears the viewport, which can be
+    // well after this fill (below the fold on mobile). Keep the reserved height until the
+    // fields exist so the form doesn't grow in view; release it at once if there is no
+    // Marketo form to wait for (other fragments, load failure).
+    const mkto = wrap.querySelector('form[id^="mktoForm_"]');
+    const embedded = () => mkto.querySelector('input, select, textarea');
+    if (!mkto || embedded()) {
+      wrap.classList.remove('is-loading');
+    } else {
+      const mo = new MutationObserver(() => {
+        if (!embedded()) return;
+        mo.disconnect();
+        wrap.classList.remove('is-loading');
+      });
+      mo.observe(mkto, { childList: true, subtree: true });
+    }
+  };
+
+  // After first paint: idle time, but never later than 1.5s.
+  if (window.requestIdleCallback) window.requestIdleCallback(fill, { timeout: 1500 });
+  else window.setTimeout(fill, 200);
   return wrap;
 }
 function yieldToMain() {
@@ -807,7 +849,7 @@ export default async function decorate(block) {
   grid.append(copy);
 
   if (isForm) {
-    grid.append(await leadCard(formFragment));
+    grid.append(leadCard(formFragment));
     if (mediaEl) {
       copy.append(mediaEl);
     } else {

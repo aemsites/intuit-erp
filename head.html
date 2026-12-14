@@ -8,6 +8,18 @@
 <link rel="modulepreload" nonce="aem" href="/blocks/fragment/fragment.js">
 <link rel="modulepreload" nonce="aem" href="/scripts/experience.js">
 <link rel="modulepreload" nonce="aem" href="/scripts/tracking.js">
+<!-- Static imports of scripts.js. Without these the browser only discovers them after
+     scripts.js has downloaded and parsed, adding a serial round trip before first paint. -->
+<link rel="modulepreload" nonce="aem" href="/plugins/tealium-martech/src/index.js">
+<link rel="modulepreload" nonce="aem" href="/scripts/ecs-enrich.js">
+<link rel="modulepreload" nonce="aem" href="/scripts/link-target.js">
+<link rel="modulepreload" nonce="aem" href="/blocks/blog-template/blog-detect.js">
+<link rel="modulepreload" nonce="aem" href="/blocks/video/video-info.js">
+<link rel="modulepreload" nonce="aem" href="/blocks/guide-hero/guide-detect.js">
+<!-- First-section hero JS: otherwise only requested after decorateMain.
+     Do NOT preload block/theme CSS with <link rel="preload" as="style">: aem.js loadCSS()
+     skips any href that already has a <head> link, so the stylesheet would never be applied. -->
+<link rel="modulepreload" nonce="aem" href="/blocks/hero/hero.js">
 <!-- Uncomment to enable AEP (Adobe Web SDK) in parallel with Tealium. -->
 <!-- <link rel="modulepreload" href="/plugins/martech/src/index.js" nonce="aem"/> -->
 
