@@ -27,6 +27,11 @@
 <script nonce="aem" src="/scripts/aem.js" type="module"></script>
 <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
 <link rel="stylesheet" href="/styles/styles.css">
+<!-- First-section hero CSS as a real stylesheet (not rel=preload, see note above): it downloads
+     alongside the orchestrator call and hero.js instead of after them. aem.js loadCSS() sees the
+     existing <head> link and skips re-adding it. The body stays hidden until reveal, so this
+     cannot delay paint. -->
+<link rel="stylesheet" href="/blocks/hero/hero.css">
 
 <!-- Uncomment to enable AEP (Adobe Web SDK) in parallel with Tealium. -->
 <!-- <link rel="preconnect" href="https://edge.adobedc.net"/> -->
