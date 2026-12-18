@@ -20,6 +20,8 @@
  *   .ies-numbered  six white bordered cards in a 1 / 2 / 3-up grid: an italic-only
  *               paragraph (e.g. 01) is the numbered eyebrow, then title + body. The first
  *               row (single cell: heading + optional subtitle) is the centred header.
+ *               Add `image` and give each card an image cell before its text cell: the image
+ *               (an icon) replaces the numbered eyebrow.
  *   .ies-carousel  pepper cards with an inset photo and "Read more" link in a
  *               scrolling row; use on its own, not with .carousel/.dark
  *   .tinted.stat  tinted cards; an optional first row with a single heading
@@ -315,7 +317,7 @@ export default function decorate(block) {
       const img = cell.querySelector('picture > img');
       if (img && cell.children.length === 1) {
         cell.classList.add('cards-card-image');
-        const width = isIcons ? '150' : '750';
+        const width = isIcons || block.classList.contains('image') ? '150' : '750';
         img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width }]));
       } else {
         cell.classList.add('cards-card-body');

@@ -2311,6 +2311,16 @@ main > .section.cards-container:has(.cards.ies-numbered) { padding-block: var(--
   color: #0d0031;
 }
 
+/* .ies-numbered.image: an image/icon cell replaces the numbered eyebrow above the title */
+.cards.ies-numbered.image .cards-card-image {
+  width: 52px;
+  margin: 0 0 var(--space-s);
+}
+
+.cards.ies-numbered.image .cards-card-image img { width: 52px; height: 52px; }
+
+.cards.ies-numbered.image .cards-card-body h3 { margin-top: 0; }
+
 @media (width >= 768px) {
   .cards.ies-numbered { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
