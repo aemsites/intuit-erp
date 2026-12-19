@@ -2272,7 +2272,7 @@ main > .section.cards-container:has(.cards.ies-showcase) .cards-header-sub {
   }
 }
 
-/* .ies-numbered: six white bordered cards (numbered eyebrow, title, body) under a centred header; 1 / 2 / 3-up */
+/* .ies-numbered: six white bordered cards (numbered eyebrow, title, body) under a centred header; 1 / 2 / 3 -up */
 main > .section.cards-container:has(.cards.ies-numbered) { padding-block: var(--space-2xl) var(--space-m); }
 
 .cards.ies-numbered { grid-template-columns: 1fr; gap: var(--space-m); max-width: 1200px; margin-inline: auto; }
