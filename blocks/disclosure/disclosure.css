@@ -25,6 +25,24 @@
 .disclosure.white .disc-caret { display: inline-block; margin-left: 8px; }
 .disclosure.white .disclosure-body { color: #000730; font-size: 12px; line-height: 1.4; text-align: left; opacity: 1; padding: 0; }
 
+/* blueberry variant — dark navy (#0b1f3a) bar, left-aligned legal copy; combines with `expanded` */
+.section.disclosure-container:has(.disclosure.blueberry) { background: #0b1f3a; padding: var(--space-2xl) var(--space-m); }
+
+.disclosure.blueberry .disclosure-item summary,
+.disclosure.blueberry.expanded .disclosure-title {
+  color: #fff; text-align: left; padding: 0 0 var(--space-s); font-size: 14px; line-height: 1.4; font-weight: var(--font-weight-semibold);
+}
+.disclosure.blueberry .disclosure-item[open] summary { padding: 0 0 var(--space-s); }
+
+.disclosure.blueberry .disclosure-body {
+  color: #fff; font-size: 12px; line-height: 1.5; text-align: left; opacity: 0.85; padding: 0;
+}
+.disclosure.blueberry .disclosure-body p { margin: 0 0 var(--space-s); }
+
+@media (width >= 1024px) {
+  .section.disclosure-container:has(.disclosure.blueberry) { padding: var(--space-3xl) var(--space-m); }
+}
+
 /* expanded variant — static note: plain-text title (no toggle, caret or pointer), body always visible */
 .disclosure.expanded .disclosure-title {
   margin: 0; color: #fff; text-align: center; padding: var(--space-2xl) 0; font-size: 13.33px; font-weight: var(--font-weight-semibold);

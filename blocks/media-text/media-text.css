@@ -1747,6 +1747,21 @@
   color: #0d0031;
 }
 
+/* .blue-accent: opt-in blue (--info) eyebrow, IES eyebrow scale (12px mobile, 14px from tablet up) */
+.media-text.ies.blue-accent:not(.center, .compare) .media-copy .media-eyebrow {
+  color: var(--info);
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: 1.56px;
+}
+
+@media (width >= 768px) {
+  .media-text.ies.blue-accent:not(.center, .compare) .media-copy .media-eyebrow {
+    font-size: 14px;
+    letter-spacing: 1.82px;
+  }
+}
+
 .media-text.ies:not(.center, .compare) .media-copy h2,
 .media-text.ies:not(.center, .compare) .media-copy h3 {
   margin: 0 0 var(--space-s);

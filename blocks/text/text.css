@@ -57,3 +57,20 @@
 
   .text .text-subtitle { margin-top: var(--space-m); }
 }
+
+/* .blue-accent: opt-in blue (--info) eyebrow */
+.text.blue-accent .text-eyebrow { color: var(--info); }
+
+/* .blue-accent: IES eyebrow scale, 12px on mobile and 14px from tablet up */
+.text.blue-accent .text-eyebrow {
+  font-size: 12px;
+  line-height: 1.25;
+  letter-spacing: 1.56px;
+}
+
+@media (width >= 768px) {
+  .text.blue-accent .text-eyebrow {
+    font-size: 14px;
+    letter-spacing: 1.82px;
+  }
+}
