@@ -17,10 +17,22 @@ function scheduleFragmentPath() {
   return value.startsWith('/') ? value : `/fragments/${value}`;
 }
 
-export async function openScheduleModal() {
+export async function openScheduleModal(fragmentPath) {
   // eslint-disable-next-line import/no-cycle
   const { openModal } = await import('../blocks/modal/modal.js');
-  return openModal(scheduleFragmentPath());
+  return openModal(typeof fragmentPath === 'string' && fragmentPath ? fragmentPath : scheduleFragmentPath());
+}
+
+// A link can pick its own modal fragment by pointing at it: an href of
+// `/fragments/<name>#schedule` (DA may store it as an absolute URL) opens that fragment
+// instead of the page's `schedule-fragment`. Anything else falls back to the page default.
+function linkFragmentPath(a) {
+  try {
+    const { pathname } = new URL(a.getAttribute('href'), window.location.href);
+    return pathname.startsWith('/fragments/') ? pathname : '';
+  } catch {
+    return '';
+  }
 }
 
 // Same-trigger reentrancy lock, set synchronously before withTriggerLoading's first await.
@@ -92,7 +104,7 @@ export function bindScheduleLinks(container) {
       if (a.dataset.chilipiperTrigger === 'true') return;
       e.preventDefault();
       if (a.getAttribute('aria-disabled') === 'true') return;
-      withTriggerLoading(a, () => openScheduleModal());
+      withTriggerLoading(a, () => openScheduleModal(linkFragmentPath(a)));
     });
   });
 }

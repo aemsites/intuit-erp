@@ -64,6 +64,28 @@ describe('bindScheduleLinks', () => {
     expect(openModal).toHaveBeenCalledWith('/fragments/schedule-call-vertical');
   });
 
+  it('opens the fragment a link points at instead of the page default', async () => {
+    getMetadata.mockReturnValue('/fragments/schedule-call/accountant-get-in-touch');
+    const container = makeContainer(
+      '/fragments/request-a-detailed-demo#schedule',
+      'https://main--erp--intuit.aem.page/fragments/request-a-detailed-demo#schedule',
+      '#schedule',
+    );
+    bindScheduleLinks(container);
+    const [relative, absolute, plain] = container.querySelectorAll('a');
+    // One click at a time, as a visitor would (the shared modal allows one open at once).
+    for (const a of [relative, absolute, plain]) {
+      a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      // eslint-disable-next-line no-await-in-loop
+      await flush();
+    }
+    expect(openModal.mock.calls.map((c) => c[0])).toEqual([
+      '/fragments/request-a-detailed-demo',
+      '/fragments/request-a-detailed-demo',
+      '/fragments/schedule-call/accountant-get-in-touch',
+    ]);
+  });
+
   it('also binds a stray absolute URL ending in #schedule', async () => {
     const container = makeContainer('https://example.com/some/path#schedule');
     bindScheduleLinks(container);

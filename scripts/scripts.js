@@ -237,7 +237,9 @@ function buildAutoBlocks(main) {
     if (buildBlogTemplate && main.isConnected) buildBlogTemplate(main);
     if (buildGuideHeroAutoBlock && main.isConnected) buildGuideHeroAutoBlock(main);
     // auto load `*/fragments/*` references
-    const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment'));
+    // (a `/fragments/<name>#schedule` link is a modal trigger, see schedule-modal.js — not inlined)
+    const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')]
+      .filter((f) => !f.closest('.fragment') && !f.getAttribute('href').endsWith('#schedule'));
     if (fragments.length > 0) {
       // eslint-disable-next-line import/no-cycle
       import('../blocks/fragment/fragment.js').then(({ loadFragment }) => {

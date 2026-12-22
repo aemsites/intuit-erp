@@ -73,6 +73,7 @@ There is also the **aem-experimentation plugin** convention (loaded only when pr
 | `marketo` | Marketo Munchkin environment | `dev` / `e2e` / anything-else→`prod` | [blocks/form/form.js](blocks/form/form.js) |
 | `chat-now` | Wires up LivePerson chat globals (paints only on prod/stage) | `true` / `yes` | [blocks/contact-us/contact-us.js](blocks/contact-us/contact-us.js) |
 | `schedule-fragment` | Fragment path for the "schedule a demo" modal | path (default in [scripts/schedule-modal.js](scripts/schedule-modal.js)) | [scripts/schedule-modal.js](scripts/schedule-modal.js) |
+| _(link)_ `/fragments/<name>#schedule` | Per-link override of the modal fragment: that one CTA opens `/fragments/<name>`; plain `#schedule` links keep using `schedule-fragment` | link href | [scripts/schedule-modal.js](scripts/schedule-modal.js) |
 | `tracking` | Click-tracking access-point segment stamped on `<main>` as `data-tracking` | string | [scripts/tracking.js](scripts/tracking.js) — see [CLICK-TRACKING.md](CLICK-TRACKING.md) |
 
 ### Blog article metadata
