@@ -251,6 +251,18 @@
   color: var(--text);
 }
 
+/* Reserve the loaded form's height (measured ~860px stacked, ~760px two-column) so filling
+   it in after first paint doesn't shift the layout. */
+.hero .hero-form.is-loading {
+  min-height: 860px;
+}
+
+@media (width >= 1024px) {
+  .hero .hero-form.is-loading {
+    min-height: 760px;
+  }
+}
+
 .hero .hero-form-loading {
   text-align: center;
   color: var(--text-muted);
