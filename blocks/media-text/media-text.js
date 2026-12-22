@@ -25,6 +25,7 @@
  *   .ies       One Intuit split rows (e.g. `reverse, ies`): an optional first row with a
  *              single heading-only cell becomes the block title; rows take an optional
  *              eyebrow and an optional trailing text link
+ *   .ies.blue-accent  blue (--info) eyebrow, IES eyebrow scale
  *   .ies.pepper  Pepper band + Blueberry copy; add .checklist for 24px check bullets
  *   .ies.feature  Pepper band, badge eyebrow, square media, pill CTA
  *   .events    One Intuit events feature row (extends .ies): Date/Time lines, pill CTA
