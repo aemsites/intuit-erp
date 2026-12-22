@@ -66,14 +66,23 @@ export default async function decorate(widget) {
     // HTML and CSS are optional — a self-contained JS widget can ship with just
     // a .js file. Replace the authored link with the widget HTML when present,
     // otherwise clear it; load the CSS only when the file exists.
-    const htmlResp = await fetch(widgetUrl(widgetPath, widgetName, 'html'));
-    widget.innerHTML = htmlResp.ok ? await htmlResp.text() : '';
+    // Kick off the HTML, CSS and JS requests together so the widget's critical path is one
+    // round trip instead of HTML -> (CSS probe -> CSS) / JS. The JS module is only *executed*
+    // (decorate) after the HTML has been injected.
+    const htmlPromise = fetch(widgetUrl(widgetPath, widgetName, 'html'));
+    const modPromise = import(widgetUrl(widgetPath, widgetName, 'js'));
+    // Avoid an unhandled rejection if the HTML step throws before the module is awaited.
+    modPromise.catch(() => {});
 
     const cssUrl = widgetUrl(widgetPath, widgetName, 'css');
     const cssLoaded = fetch(cssUrl, { method: 'HEAD' })
       .then((resp) => (resp.ok ? loadCSS(cssUrl) : null));
+
+    const htmlResp = await htmlPromise;
+    widget.innerHTML = htmlResp.ok ? await htmlResp.text() : '';
+
     const decorationComplete = (async () => {
-      const mod = await import(widgetUrl(widgetPath, widgetName, 'js'));
+      const mod = await modPromise;
       if (mod.default) await mod.default(widget);
     })();
     await Promise.all([cssLoaded, decorationComplete]);
