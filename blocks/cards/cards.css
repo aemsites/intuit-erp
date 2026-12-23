@@ -2304,3 +2304,233 @@ main > .section.cards-container:has(.cards.ies-showcase) .cards-header-sub {
     gap: var(--space-xl);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Comparison page template (IES) — Figma "IES - Comparison Page Template"
+   .tiles          white rounded tiles: a wide stat tile + award tiles
+   .links          light tiles that are one big "Compare" link each
+   .tinted.blue.four  four light-blue text cards
+   .tinted.two     two image cards, orange then light blue
+   ------------------------------------------------------------------------ */
+
+/* .tiles — section: Pepper band, centred eyebrow over the tiles (author the eyebrow as the first paragraph) */
+main > .section.cards-container:has(> .cards-wrapper > .cards.tiles) {
+  padding-block: 3.75rem;
+  background: #f0f4f6;
+}
+
+main > .section.cards-container:has(> .cards-wrapper > .cards.tiles) > div {
+  max-width: 1210px;
+}
+
+main > .section.cards-container:has(> .cards-wrapper > .cards.tiles) > .default-content-wrapper {
+  margin: 0 auto;
+  padding: 0 0 var(--space-xl);
+}
+
+main > .section.cards-container:has(> .cards-wrapper > .cards.tiles) > .default-content-wrapper > p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 1.56px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #0d0031;
+}
+
+.cards.tiles {
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+  margin-inline: auto;
+}
+
+.cards.tiles > div {
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-m);
+  padding: 30px;
+  border: 0;
+  border-radius: 30px;
+  background: #fff;
+  color: #0d0031;
+  text-align: center;
+}
+
+.cards.tiles .cards-card-image { flex: 0 0 auto; line-height: 0; }
+.cards.tiles .cards-card-image img { width: auto; height: 90px; }
+
+.cards.tiles .cards-card-body { display: flex; flex-direction: column; gap: var(--space-xs); width: 100%; }
+.cards.tiles .cards-card-body p { margin: 0; font-size: 16px; line-height: var(--line-height-m); }
+.cards.tiles .cards-card-body p:first-child { font-size: 24px; line-height: var(--line-height-s); }
+.cards.tiles .cards-card-body p:first-child strong { font-weight: var(--font-weight-medium); }
+.cards.tiles .cards-card-body a { color: inherit; text-decoration: none; }
+
+/* stat tile (set by cards.js): logo over "299%  text", a rule, then the footnote */
+.cards.tiles > .cards-stat {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 30px;
+  text-align: left;
+}
+
+.cards.tiles > .cards-stat .cards-card-image img { height: 20px; }
+.cards.tiles > .cards-stat .cards-card-body { gap: 0; }
+
+.cards.tiles > .cards-stat .cards-card-body p:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  font-size: 18px;
+  line-height: var(--line-height-s);
+}
+
+.cards.tiles > .cards-stat .cards-card-body p:first-child strong {
+  font-size: 56px;
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-none);
+  color: #236cff;
+}
+
+.cards.tiles > .cards-stat .cards-card-body p + p {
+  margin-top: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 1px solid #babec5;
+  font-size: 12px;
+  line-height: var(--line-height-m);
+}
+
+@media (width >= 768px) {
+  main > .section.cards-container:has(> .cards-wrapper > .cards.tiles) > .default-content-wrapper > p {
+    font-size: 14px;
+    letter-spacing: 1.82px;
+  }
+
+  .cards.tiles { grid-template-columns: repeat(2, 1fr); }
+  .cards.tiles > div { border-radius: 38px; }
+  .cards.tiles > .cards-stat { grid-column: 1 / -1; padding: 40px; }
+
+  .cards.tiles > .cards-stat .cards-card-body p:first-child {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-s);
+    font-size: 20px;
+  }
+
+  .cards.tiles > .cards-stat .cards-card-body p:first-child strong { font-size: 72px; }
+}
+
+@media (width >= 1024px) {
+  main > .section.cards-container:has(> .cards-wrapper > .cards.tiles) { padding-block: var(--space-5xl); }
+  main > .section.cards-container:has(> .cards-wrapper > .cards.tiles) > .default-content-wrapper { padding-bottom: var(--space-2xl); }
+
+  /* Figma: 595px stat tile + two award tiles, 20px gutters */
+  .cards.tiles { grid-template-columns: 595fr 287.5fr 287.5fr; }
+  .cards.tiles > .cards-stat { grid-column: auto; }
+}
+
+/* .links — section: light-blue band; the section h2 + lede above are the centred title */
+main > .section.cards-container:has(> .cards-wrapper > .cards.links) {
+  padding-block: 3.75rem;
+  background: #d6e8f8;
+}
+
+main > .section.cards-container:has(> .cards-wrapper > .cards.links) > .cards-wrapper {
+  max-width: 1360px;
+}
+
+.cards.links {
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+}
+
+.cards.links > div {
+  position: relative;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-m);
+  padding: 30px;
+  border: 0;
+  border-radius: 30px;
+  background: #f6f9fc;
+  color: #0d0031;
+}
+
+.cards.links .cards-card-body { width: 100%; }
+
+.cards.links .cards-card-body :is(h3, h4, p:first-child) {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-s);
+  color: inherit;
+}
+
+.cards.links .cards-card-body p:has(a) { margin: var(--space-m) 0 0; font-size: 16px; line-height: var(--line-height-m); }
+
+.cards.links .cards-card-body a {
+  font-weight: var(--font-weight-medium);
+  color: #236cff;
+  text-decoration: underline;
+}
+
+/* the whole tile is the click target */
+.cards.links .cards-card-body a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cards.links .cards-card-body a:focus-visible { outline: none; }
+.cards.links > div:has(a:focus-visible) { outline: 2px solid #236cff; outline-offset: 2px; }
+
+@media (width >= 768px) {
+  .cards.links { grid-template-columns: repeat(2, 1fr); }
+  .cards.links > div { padding: 40px; border-radius: 38px; }
+}
+
+@media (width >= 1024px) {
+  main > .section.cards-container:has(> .cards-wrapper > .cards.links) { padding-block: var(--space-5xl); }
+  .cards.links { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* .tinted.blue.four — the blue tinted card in four columns; spacing and type stay the original .tinted.blue tokens */
+
+/* four columns are ~315px wide, so the copy side insets use --space-2xl and the type steps down a size (tokens) */
+@media (width >= 768px) {
+  .cards.tinted.blue.four .cards-card-body :is(h3, h4) { font-size: var(--heading-font-size-m); }
+  .cards.tinted.blue.four .cards-card-body p:not(.cards-eyebrow) { font-size: var(--body-font-size-m); }
+}
+
+@media (width >= 1024px) {
+  .cards.tinted.blue.four { grid-template-columns: repeat(4, 1fr); }
+  .cards.tinted.blue.four .cards-card-body { padding: var(--space-2xl); }
+}
+
+/* .tinted.two — two image cards, orange then light blue; the link sits at the card foot */
+.cards.tinted.two > div:nth-child(odd) { background: var(--tinted-orange); }
+.cards.tinted.two > div:nth-child(even) { background: var(--tinted-blue); }
+.cards.tinted.two > div { display: flex; flex-direction: column; }
+.cards.tinted.two .cards-card-body { flex: 1; }
+.cards.tinted.two .cards-card-body p:has(a) { margin-top: auto; padding-top: var(--space-m); }
+
+.cards.tinted.two .cards-card-body a {
+  font-weight: var(--font-weight-medium);
+  color: inherit;
+  text-decoration: underline;
+}
+
+@media (width >= 1024px) {
+  .cards.tinted.two { grid-template-columns: repeat(2, 1fr); }
+}
+
+.cards.links .cards-card-body a { font-size: 16px; line-height: var(--line-height-m); }
+
+/* title + lede above the comparison cards: --space-2xl before the cards */
+main > .section.ies.cards-container:has(> .cards-wrapper > .cards:is(.links, .two, .four)) > .default-content-wrapper {
+  padding-bottom: var(--space-2xl);
+}

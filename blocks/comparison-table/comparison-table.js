@@ -26,6 +26,22 @@
  *   - Mobile: the table scrolls horizontally within `.cmp-table-scroll`
  *     (see CSS), matching the original rather than reflowing into cards.
  *
+ * *
+ * Variant .picker — "Start your comparison": one card with a competitor
+ * dropdown vs. the IES lockup, a summary of each side, an Included / Add-on /
+ * Not offered key, collapsible groups of rows, and a foot with a link + CTA.
+ * Authored rows, top to bottom:
+ *   - a row whose first cell holds an <h3> opens a side: [h3 name, summary, link].
+ *     The FIRST one is Intuit Enterprise Suite (summary + its CTA link, usually
+ *     "Schedule a call"); every later one is a competitor, and its link is the
+ *     foot link ("Read the full X comparison"). Each competitor is one option
+ *     in the dropdown; the first is selected on load.
+ *   - a single-cell row = a group header (collapsible, open by default)
+ *   - any other row = [row label, competitor value, IES value]. A value may
+ *     start with ✓ (included) / ● (add-on, limited, via partner) / ✗ (not
+ *     offered) / – (nothing); no marker keeps the text aligned without an icon.
+ * Default content after the block (a paragraph) is the disclaimer under the card.
+ *
  * CSS: blocks/comparison-table/comparison-table.css
  */
 
@@ -644,7 +660,239 @@ function decorateIes(block) {
   if (legendEl) block.append(legendEl);
 }
 
+const PICKER_ICON_LABELS = { check: 'Included', dot: 'Add-on, limited, or via partner', x: 'Not offered' };
+
+/**
+ * One value cell of the picker: optional status icon + the text. Dash means "nothing".
+ * @param {Element} cell
+ * @returns {HTMLElement}
+ */
+function pickerEntry(cell) {
+  const entry = document.createElement('div');
+  entry.className = 'cp-entry';
+  const raw = cell?.textContent.trim() || '';
+  const { icon, text } = markerOf(raw);
+  const isDash = ['–', '-', '—'].includes(raw);
+  const slot = document.createElement('span');
+  slot.className = 'cp-ic';
+  if (icon) {
+    slot.classList.add(`cp-${icon}`);
+    slot.setAttribute('role', 'img');
+    slot.setAttribute('aria-label', PICKER_ICON_LABELS[icon]);
+  } else if (isDash) {
+    slot.classList.add('cp-dash');
+    slot.setAttribute('role', 'img');
+    slot.setAttribute('aria-label', 'Not available');
+  } else {
+    slot.setAttribute('aria-hidden', 'true');
+  }
+  const body = document.createElement('div');
+  body.className = 'cp-text';
+  if (icon && cell) {
+    // keep inline markup (links, sup) but drop the leading marker glyph/keyword
+    const clone = cell.cloneNode(true);
+    const first = clone.querySelector('p') || clone;
+    const walker = document.createTreeWalker(first, NodeFilter.SHOW_TEXT);
+    const node = walker.nextNode();
+    if (node) {
+      const lead = node.textContent.trimStart();
+      const glyph = lead[0];
+      if ('✓✔✗✘×●•·○'.includes(glyph)) node.textContent = lead.slice(1).trimStart();
+      else node.textContent = lead.replace(/^\S+\s*/, '');
+    }
+    body.innerHTML = clone.innerHTML;
+    if (!body.textContent.trim() && text) body.textContent = text;
+  } else if (!isDash && cell) {
+    body.innerHTML = cell.innerHTML;
+  }
+  entry.append(slot, body);
+  return entry;
+}
+
+function pickerGroup(label, open) {
+  const group = document.createElement('section');
+  group.className = 'cp-group';
+  const head = document.createElement('h3');
+  head.className = 'cp-group-head';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cp-group-btn';
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.innerHTML = `<span>${label}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  head.append(btn);
+  const rows = document.createElement('div');
+  rows.className = 'cp-rows';
+  rows.id = `cp-rows-${(tipSeq += 1)}`;
+  rows.hidden = !open;
+  btn.setAttribute('aria-controls', rows.id);
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    rows.hidden = expanded;
+  });
+  group.append(head, rows);
+  return { group, rows };
+}
+
+/**
+ * `.picker` variant — competitor dropdown vs. IES. See the block header for the contract.
+ * @param {Element} block
+ */
+function decoratePicker(block) {
+  const rows = [...block.children];
+  const sides = [];
+  let current = null;
+  let group = null;
+
+  rows.forEach((row) => {
+    const cells = [...row.children];
+    const head = cells[0]?.querySelector('h1, h2, h3, h4');
+    if (head) {
+      current = {
+        name: head.textContent.trim(),
+        blurb: cells[1] || null,
+        link: cells[2]?.querySelector('a') || null,
+        groups: [],
+      };
+      sides.push(current);
+      group = null;
+      return;
+    }
+    if (!current) return;
+    const label = cells[0]?.textContent.trim();
+    if (cells.length === 1 || cells.slice(1).every((c) => !c.textContent.trim())) {
+      group = { label, rows: [] };
+      current.groups.push(group);
+      return;
+    }
+    if (!group) {
+      group = { label: '', rows: [] };
+      current.groups.push(group);
+    }
+    group.rows.push({ label, comp: cells[1], ies: cells[2] });
+  });
+
+  const [ies, ...competitors] = sides;
+  if (!ies || !competitors.length) return;
+
+  const section = block.closest('.section');
+  const after = block.parentElement?.nextElementSibling;
+  const disclaimer = after?.classList.contains('default-content-wrapper')
+    ? after.querySelector('p') : null;
+
+  const card = document.createElement('div');
+  card.className = 'cp-card';
+
+  // comparison bar: select vs. IES lockup
+  const bar = document.createElement('div');
+  bar.className = 'cp-bar';
+  const selectId = `cp-select-${(tipSeq += 1)}`;
+  const selectWrap = document.createElement('div');
+  selectWrap.className = 'cp-select-wrap';
+  const select = document.createElement('select');
+  select.id = selectId;
+  select.className = 'cp-select';
+  select.setAttribute('aria-label', 'Choose an ERP to compare with Intuit Enterprise Suite');
+  competitors.forEach((c, i) => {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = c.name;
+    select.append(opt);
+  });
+  selectWrap.append(select);
+  const vs = document.createElement('span');
+  vs.className = 'cp-vs';
+  vs.textContent = 'vs.';
+  const logo = document.createElement('div');
+  logo.className = 'cp-ies-logo';
+  const logoImg = document.createElement('img');
+  logoImg.src = `${window.hlx?.codeBasePath || ''}/icons/ies-lockup-white.svg`;
+  logoImg.alt = ies.name;
+  logoImg.loading = 'lazy';
+  logo.append(logoImg);
+  bar.append(selectWrap, vs, logo);
+  card.append(bar);
+
+  // one panel per competitor; only the selected one is shown
+  const panels = competitors.map((c, i) => {
+    const panel = document.createElement('div');
+    panel.className = 'cp-panel';
+    panel.hidden = i !== 0;
+
+    const top = document.createElement('div');
+    top.className = 'cp-top';
+    const summary = document.createElement('div');
+    summary.className = 'cp-summary';
+    const them = document.createElement('div');
+    them.className = 'cp-blurb cp-blurb-comp';
+    them.innerHTML = c.blurb ? c.blurb.innerHTML : '';
+    const us = document.createElement('div');
+    us.className = 'cp-blurb cp-blurb-ies';
+    us.innerHTML = ies.blurb ? ies.blurb.innerHTML : '';
+    summary.append(them, us);
+
+    const legend = document.createElement('ul');
+    legend.className = 'cp-legend';
+    Object.entries(PICKER_ICON_LABELS).forEach(([icon, text]) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="cp-ic cp-${icon}" aria-hidden="true"></span><span>${text}</span>`;
+      legend.append(li);
+    });
+    top.append(summary, legend);
+    panel.append(top);
+
+    c.groups.forEach((g) => {
+      const { group: groupEl, rows: rowsEl } = pickerGroup(g.label, true);
+      g.rows.forEach((r) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'cp-row';
+        const title = document.createElement('h4');
+        title.className = 'cp-row-title';
+        title.textContent = r.label;
+        const entries = document.createElement('div');
+        entries.className = 'cp-entries';
+        entries.append(pickerEntry(r.comp), pickerEntry(r.ies));
+        rowEl.append(title, entries);
+        rowsEl.append(rowEl);
+      });
+      panel.append(groupEl);
+    });
+
+    const foot = document.createElement('div');
+    foot.className = 'cp-foot';
+    if (c.link) {
+      const more = c.link.cloneNode(true);
+      more.className = 'cp-foot-link';
+      foot.append(more);
+    }
+    if (ies.link) {
+      const cta = ies.link.cloneNode(true);
+      cta.className = 'button primary cp-cta';
+      foot.append(cta);
+    }
+    panel.append(foot);
+    card.append(panel);
+    return panel;
+  });
+
+  select.addEventListener('change', () => {
+    panels.forEach((panel, i) => { panel.hidden = i !== Number(select.value); });
+  });
+
+  block.replaceChildren(card);
+  if (disclaimer) {
+    disclaimer.classList.add('cp-disclaimer');
+    block.append(disclaimer);
+    section.querySelectorAll('.default-content-wrapper').forEach((w) => {
+      if (!w.textContent.trim()) w.remove();
+    });
+  }
+}
+
 export default function decorate(block) {
+  if (block.classList.contains('picker')) {
+    decoratePicker(block); return;
+  }
   if (block.classList.contains('simple')) {
     decorateSimple(block); return;
   }

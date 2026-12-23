@@ -20,6 +20,11 @@
  *   .ies-carousel  pepper cards with an inset photo and "Read more" link in a
  *               scrolling row; use on its own, not with .carousel/.dark. A leading
  *               single-cell heading row renders as the title inside the block.
+ *   .tiles      white rounded tiles on a Pepper band: a first tile whose bold lead
+ *               ("299%") is followed by text is the stat tile (logo, stat, rule,
+ *               footnote); the others are centred award tiles (badge, bold title, line)
+ *   .links      light tiles, each a title + one "Compare" link; the whole tile is the link
+ *   .tinted.blue.four  four light-blue text cards;  .tinted.two  two image cards (orange, blue)
  *   .tinted.stat  tinted cards; an optional first row with a single heading
  *               cell becomes the section title, a card without an image a stat
  * .carousel/.boxed combine with the .accent/.dark tone classes (section
@@ -368,6 +373,16 @@ export default function decorate(block) {
       body.querySelectorAll('a[href]').forEach((a) => a.replaceWith(...a.childNodes));
       link.append(...body.childNodes);
       body.append(link);
+    });
+  }
+
+  if (block.classList.contains('tiles')) {
+    [...block.children].forEach((card) => {
+      const lead = card.querySelector('.cards-card-body p');
+      const strong = lead?.firstElementChild;
+      if (strong?.tagName === 'STRONG' && lead.textContent.trim() !== strong.textContent.trim()) {
+        card.classList.add('cards-stat');
+      }
     });
   }
 
